@@ -454,7 +454,7 @@ body.host-mode #app { width: 100vw !important; height: 100dvh !important; transf
 .host-stage-badge { position: absolute; top: 10px; left: 12px; z-index: 25; background: rgba(15, 23, 42, 0.88); color: #fde047; border: 1.5px solid #d4af63; border-radius: 8px; padding: 5px 12px; font-size: 14px; font-weight: 900; display: flex; align-items: center; gap: 10px; }
 
 
-.host-heroes-zone { position: absolute; left: 1.5%; top: 38%; bottom: 4%; width: 58%; z-index: 10; }
+.host-heroes-zone { position: absolute; left: 1.5%; top: 34%; bottom: 3%; width: 49%; z-index: 10; }
 .host-hero-slot { position: absolute; width: 13.5%; height: 44%; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; transition: transform 0.22s ease, filter 0.22s ease; }
 .host-hero-slot.empty-slot { border: 1.5px dashed rgba(255, 255, 255, 0.14); border-radius: 10px; background: rgba(15, 23, 42, 0.16); pointer-events: none; }
 .host-hero-slot.acting { z-index: 80 !important; filter: drop-shadow(0 0 14px #fde047); }
@@ -463,12 +463,12 @@ body.host-mode #app { width: 100vw !important; height: 100dvh !important; transf
 .host-hero-action-bubble { position: absolute; top: -22px; left: 50%; transform: translateX(-50%); background: #fde047; color: #0f172a; border: 2px solid #b45309; border-radius: 8px; padding: 2px 8px; font-size: 12px; font-weight: 900; white-space: nowrap; z-index: 90; pointer-events: none; box-shadow: 0 3px 8px rgba(0, 0, 0, 0.5); animation: vfx-pop 0.95s forwards; }
 
 
-.host-boss-zone { position: absolute; right: 2%; top: 10%; bottom: 6%; width: 36%; display: flex; flex-direction: column; align-items: center; justify-content: space-between; z-index: 15; }
+.host-boss-zone { position: absolute; right: 1%; top: 2%; bottom: 2%; width: 48%; display: flex; flex-direction: column; align-items: center; justify-content: space-between; gap: 6px; z-index: 15; }
 .host-boss-hp-wrap { width: 100%; background: rgba(15, 23, 42, 0.88); border: 2px solid #ef4444; border-radius: 10px; padding: 8px 12px; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.55); }
 .host-boss-hp-bar-bg { width: 100%; height: 20px; background: #1e293b; border-radius: 8px; overflow: hidden; border: 1px solid #475569; margin-top: 5px; }
 .host-boss-hp-fill { height: 100%; background: linear-gradient(90deg, #dc2626, #f87171); width: 100%; transition: width 0.35s ease; }
-.host-boss-avatar { width: 100%; height: clamp(140px, 34vh, 250px); font-size: clamp(90px, 16vh, 155px); line-height: 1; animation: floatAnim 2.5s ease-in-out infinite; filter: drop-shadow(0 0 26px rgba(168, 85, 247, 0.85)); position: relative; display: flex; align-items: center; justify-content: center; }
-.host-boss-avatar img { max-width: 100%; max-height: 100%; object-fit: contain; }
+.host-boss-avatar { flex: 1; min-height: 0; width: 100%; font-size: clamp(120px, 24vh, 220px); line-height: 1; animation: floatAnim 2.5s ease-in-out infinite; filter: drop-shadow(0 0 32px rgba(168, 85, 247, 0.9)); position: relative; display: flex; align-items: center; justify-content: center; }
+.host-boss-avatar img { width: 100%; height: 100%; max-width: 100%; max-height: 100%; object-fit: contain; }
 .host-boss-stats-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; width: 100%; }
 .host-stat-pill { background: rgba(15, 23, 42, 0.88); border: 1px solid #64748b; border-radius: 8px; padding: 3px 9px; font-size: 13px; color: #e2e8f0; font-weight: bold; }
 .host-stat-pill span { color: #fde047; margin-left: 4px; }
@@ -525,6 +525,277 @@ body.host-mode #app { width: 100vw !important; height: 100dvh !important; transf
 .raid-rank-bar-bg { width: 100%; height: 6px; background: #0f172a; border-radius: 4px; overflow: hidden; margin-top: 4px; }
 .raid-rank-bar-fill { height: 100%; border-radius: 4px; transition: width 0.35s ease; }
 .raid-rank-val { font-size: 16px; font-weight: 900; white-space: nowrap; flex-shrink: 0; }
+
+/* MARVEL 漫畫超英風格首頁三主鍵 */
+#screen-login .primary-btn {
+position: relative; overflow: hidden;
+border: 2.5px solid #fde047 !important;
+border-radius: 6px !important;
+clip-path: polygon(12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%, 0 12px);
+text-transform: uppercase; letter-spacing: 1.5px; font-weight: 900;
+text-shadow: 0 2px 0 #0f172a, 0 0 10px rgba(0, 0, 0, 0.7);
+box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.35), inset 0 -4px 0 rgba(0, 0, 0, 0.38), 0 6px 14px rgba(0, 0, 0, 0.55);
+background-image:
+repeating-linear-gradient(-45deg, rgba(255,255,255,0.06) 0px, rgba(255,255,255,0.06) 6px, transparent 6px, transparent 14px),
+linear-gradient(180deg, #ef4444 0%, #b91c1c 55%, #7f1d1d 100%);
+transition: transform 0.12s ease, filter 0.15s ease;
+}
+#screen-login .primary-btn::after {
+content: ''; position: absolute; top: -20%; left: -70%; width: 45%; height: 140%;
+background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.32), transparent);
+transform: skewX(-24deg); transition: left 0.45s ease; pointer-events: none;
+}
+#screen-login .primary-btn:hover::after { left: 130%; }
+#screen-login .primary-btn:hover { filter: brightness(1.1); transform: translateY(-1px); }
+#screen-login .primary-btn:active { transform: translateY(2px) scale(0.985); }
+#screen-login .raid-host-open-btn {
+margin-top: 10px; border-color: #e879f9 !important;
+background-image:
+repeating-linear-gradient(-45deg, rgba(255,255,255,0.07) 0px, rgba(255,255,255,0.07) 6px, transparent 6px, transparent 14px),
+linear-gradient(180deg, #a855f7 0%, #6b21a8 55%, #3b0764 100%) !important;
+}
+#screen-login .arena-open-btn {
+margin-top: 10px; border-color: #38bdf8 !important;
+background-image:
+repeating-linear-gradient(-45deg, rgba(255,255,255,0.07) 0px, rgba(255,255,255,0.07) 6px, transparent 6px, transparent 14px),
+linear-gradient(180deg, #0ea5e9 0%, #1d4ed8 55%, #1e3a8a 100%) !important;
+}
+.arena-setup-overlay {
+position: absolute; inset: 0; background: rgba(15, 23, 42, 0.94); z-index: 120;
+display: none; flex-direction: column; padding: 14px 12px; gap: 10px; overflow-y: auto;
+}
+.arena-setup-overlay.show { display: flex; }
+.arena-setup-title { text-align: center; font-size: 20px; font-weight: 900; color: #fde047; letter-spacing: 1px; }
+.arena-setup-sub { text-align: center; font-size: 12px; color: #cbd5e1; margin-top: -6px; }
+.arena-sides-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; flex: 1; min-height: 0; }
+.arena-side-card {
+background: linear-gradient(180deg, #1e293b 0%, #0f172a 100%);
+border: 2px solid #475569; border-radius: 12px; padding: 10px 8px;
+display: flex; flex-direction: column; gap: 6px;
+}
+.arena-side-card.p1 { border-color: #38bdf8; }
+.arena-side-card.p2 { border-color: #f87171; }
+.arena-side-badge { text-align: center; font-size: 13px; font-weight: 900; padding: 3px 6px; border-radius: 6px; }
+.arena-side-card.p1 .arena-side-badge { background: rgba(56, 189, 248, 0.2); color: #7dd3fc; }
+.arena-side-card.p2 .arena-side-badge { background: rgba(248, 113, 113, 0.2); color: #fca5a5; }
+.arena-input-row { display: flex; gap: 4px; }
+.arena-input-row select, .arena-input-row input {
+width: 50%; padding: 6px 4px; border-radius: 6px; border: 1.5px solid #64748b;
+background: #0f172a; color: #f8fafc; font-size: 13px; font-weight: bold; text-align: center;
+}
+.arena-load-btn {
+width: 100%; padding: 7px 6px; border-radius: 8px; border: 2px solid #fde047;
+font-size: 13px; font-weight: 900; color: #fff; cursor: pointer;
+}
+.arena-load-btn.p1 { background: linear-gradient(180deg, #0284c7, #0369a1); }
+.arena-load-btn.p2 { background: linear-gradient(180deg, #dc2626, #991b1b); }
+.arena-preview {
+flex: 1; background: rgba(15, 23, 42, 0.75); border: 1px dashed #475569; border-radius: 8px;
+padding: 8px 6px; display: flex; flex-direction: column; align-items: center; justify-content: center;
+text-align: center; font-size: 12px; color: #94a3b8; gap: 4px; min-height: 165px;
+}
+.arena-preview img { width: 72px; height: 72px; object-fit: contain; filter: drop-shadow(0 4px 8px rgba(0,0,0,0.6)); }
+.arena-preview-name { color: #fde047; font-weight: 900; font-size: 13px; }
+.arena-preview-stats { color: #cbd5e1; font-size: 10.5px; line-height: 1.4; }
+.arena-side-err { color: #fca5a5; font-size: 11px; text-align: center; min-height: 14px; }
+.arena-footer-btns { display: flex; gap: 8px; }
+#screen-battle.arena-mode .ally-box.arena-active-turn,
+#screen-battle.arena-mode .enemy-unit.arena-active-turn {
+filter: drop-shadow(0 0 14px rgba(250, 204, 21, 0.95));
+}
+#screen-battle.arena-mode .enemy-unit .unit-avatar img { transform: scaleX(-1); }
+body.arena-fullscreen #app {
+width: 100vw; height: 100dvh; max-width: none; max-height: none;
+border-radius: 0; border: none; transform: none !important;
+}
+body.arena-fullscreen #screen-battle.arena-mode {
+background: #0f172a;
+}
+body.arena-fullscreen #screen-battle.arena-mode .battle-stage {
+flex: 1; min-height: 48%; height: auto;
+}
+body.arena-fullscreen #screen-battle.arena-mode .ally-box {
+width: 30%; max-width: 380px; left: 8%; bottom: 8%;
+}
+body.arena-fullscreen #screen-battle.arena-mode .ally-box .unit-avatar,
+body.arena-fullscreen #screen-battle.arena-mode .enemy-unit .unit-avatar {
+width: clamp(140px, 31vh, 330px); height: clamp(140px, 31vh, 330px);
+}
+body.arena-fullscreen #screen-battle.arena-mode .enemy-container {
+width: 30%; max-width: 380px; right: 8%; bottom: 8%;
+}
+body.arena-fullscreen #screen-battle.arena-mode .hp-wrap {
+width: clamp(180px, 22vw, 320px) !important;
+}
+body.arena-fullscreen #screen-battle.arena-mode .hp-label {
+font-size: clamp(12px, 1.3vw, 20px) !important;
+}
+body.arena-fullscreen #screen-battle.arena-mode .hp-container { height: clamp(10px, 1.4vh, 18px); }
+body.arena-fullscreen #screen-battle.arena-mode .jp-container { height: clamp(7px, 1vh, 13px); }
+body.arena-fullscreen #screen-battle.arena-mode .action-main-row,
+body.arena-fullscreen #screen-battle.arena-mode .skill-sub-row,
+body.arena-fullscreen #screen-battle.arena-mode .battle-log-box,
+body.arena-fullscreen #screen-battle.arena-mode .math-panel {
+max-width: 780px; width: 100%; margin-left: auto; margin-right: auto;
+}
+body.arena-fullscreen #arena-setup-overlay {
+justify-content: center; align-items: center; padding: clamp(16px, 2.5vh, 36px) clamp(16px, 3vw, 48px); gap: clamp(10px, 1.8vh, 22px);
+}
+body.arena-fullscreen #arena-setup-overlay .arena-setup-title { font-size: clamp(24px, 3.2vw, 50px); }
+body.arena-fullscreen #arena-setup-overlay .arena-setup-sub { font-size: clamp(13px, 1.35vw, 22px); }
+body.arena-fullscreen #arena-setup-overlay .arena-sides-grid {
+max-width: 1360px; width: 92vw; flex: 1 1 auto; max-height: 68vh; gap: clamp(14px, 2.2vw, 32px);
+}
+body.arena-fullscreen #arena-setup-overlay .arena-side-card {
+padding: clamp(12px, 1.8vh, 24px) clamp(12px, 1.6vw, 24px); gap: clamp(8px, 1.2vh, 16px); border-width: 3px;
+}
+body.arena-fullscreen #arena-setup-overlay .arena-side-badge { font-size: clamp(15px, 1.7vw, 28px); padding: clamp(4px, 0.7vh, 10px); }
+body.arena-fullscreen #arena-setup-overlay .arena-preview { font-size: clamp(14px, 1.4vw, 22px); gap: clamp(6px, 1vh, 14px); }
+body.arena-fullscreen #arena-setup-overlay .arena-preview img { width: clamp(110px, 22vh, 250px); height: clamp(110px, 22vh, 250px); }
+body.arena-fullscreen #arena-setup-overlay .arena-preview-name { font-size: clamp(16px, 1.8vw, 30px); }
+body.arena-fullscreen #arena-setup-overlay .arena-preview-stats { font-size: clamp(13px, 1.3vw, 21px); }
+body.arena-fullscreen #arena-setup-overlay .arena-input-row { gap: clamp(6px, 0.8vw, 14px); }
+body.arena-fullscreen #arena-setup-overlay .arena-input-row select {
+font-size: clamp(15px, 1.5vw, 24px); padding: clamp(8px, 1.2vh, 15px) 8px; border-radius: 9px;
+}
+body.arena-fullscreen #arena-setup-overlay .arena-load-btn {
+font-size: clamp(15px, 1.55vw, 25px); padding: clamp(9px, 1.3vh, 16px) 10px; border-radius: 10px;
+}
+body.arena-fullscreen #arena-setup-overlay .arena-footer-btns {
+max-width: 1360px; width: 92vw; gap: clamp(10px, 1.5vw, 20px);
+}
+body.arena-fullscreen #arena-setup-overlay .arena-footer-btns .primary-btn {
+font-size: clamp(16px, 1.7vw, 28px); padding: clamp(10px, 1.5vh, 18px) 16px;
+}
+#arena-dual-deck {
+display: none; grid-template-columns: 1fr 1fr; gap: 10px;
+padding: 8px 10px 10px; background: #0b1120; flex: 0 0 47%; min-height: 290px;
+touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
+}
+#arena-dual-deck * {
+touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
+}
+#screen-battle.arena-mode #arena-dual-deck { display: grid; }
+#screen-battle.arena-mode .action-main-row,
+#screen-battle.arena-mode .skill-sub-row,
+#screen-battle.arena-mode .battle-log-box,
+#screen-battle.arena-mode .math-panel,
+#screen-battle.arena-mode #scratchpad-layer { display: none !important; }
+.arena-ctrl-side {
+display: flex; flex-direction: column; gap: 6px;
+background: rgba(15, 23, 42, 0.92); border-radius: 12px; padding: 7px 8px;
+border: 2px solid #334155; min-height: 0; position: relative; overflow: hidden;
+}
+.arena-ctrl-side.p1 { border-color: #38bdf8; }
+.arena-ctrl-side.p2 { border-color: #f87171; }
+.arena-ctrl-header {
+display: flex; justify-content: space-between; align-items: center;
+font-size: 12px; font-weight: 900; padding: 2px 6px; border-radius: 6px;
+}
+.arena-ctrl-side.p1 .arena-ctrl-header { background: rgba(56, 189, 248, 0.16); color: #7dd3fc; }
+.arena-ctrl-side.p2 .arena-ctrl-header { background: rgba(248, 113, 113, 0.16); color: #fca5a5; }
+.arena-act-row { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 5px; }
+.arena-act-btn {
+padding: clamp(7px, 1vh, 13px) 4px; border-radius: 8px; border: 2px solid #94a3b8;
+background: linear-gradient(180deg, #991b1b, #7f1d1d); color: #fff;
+font-size: clamp(14px, 1.4vw, 22px); font-weight: 900; cursor: pointer;
+}
+.arena-act-btn.ready { border-color: #fde047; box-shadow: 0 0 10px rgba(250, 204, 21, 0.55); }
+.arena-act-btn:disabled { opacity: 0.4; cursor: not-allowed; box-shadow: none; }
+.arena-sub-row { display: none; grid-template-columns: repeat(4, 1fr); gap: 5px; }
+.arena-sub-row.show { display: grid; }
+.arena-sub-btn {
+padding: clamp(5px, 0.8vh, 10px) 3px; border-radius: 7px; border: 1.5px solid #64748b;
+background: #1e293b; color: #f8fafc; font-size: clamp(11px, 1.1vw, 17px); font-weight: bold;
+cursor: pointer; line-height: 1.15; white-space: pre-line;
+}
+.arena-sub-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+.arena-log-line {
+background: #f8fafc; color: #0f172a; border-left: 4px solid #dc2626;
+border-radius: 5px; padding: clamp(3px, 0.5vh, 7px) 8px; font-size: clamp(12px, 1.15vw, 18px); font-weight: 800;
+white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.arena-ctrl-side.p1 .arena-log-line { border-left-color: #0284c7; }
+.arena-math-area { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: clamp(6px, 0.8vw, 12px); flex: 1; min-height: 0; }
+.arena-math-box {
+background: #5b4d7c; border: 2px solid #a78bfa; border-radius: 10px;
+padding: clamp(6px, 1vh, 14px) clamp(8px, 1vw, 16px); overflow-y: auto;
+display: flex; flex-direction: column; justify-content: center;
+font-size: clamp(20px, 2.4vw, 38px); color: #fff;
+}
+.arena-math-box .math-row { gap: clamp(6px, 0.8vw, 14px); margin: clamp(3px, 0.6vh, 8px) 0; }
+.arena-math-box .frac-box { font-size: 0.92em; }
+.arena-math-box .ans-slot {
+min-width: clamp(32px, 3.2vw, 56px); height: clamp(30px, 3.8vh, 52px);
+font-size: clamp(18px, 2.2vw, 34px); border-width: 2px;
+}
+.arena-math-box .ans-slot.whole-slot {
+min-width: clamp(34px, 3.4vw, 58px); height: clamp(36px, 4.6vh, 62px);
+}
+.arena-math-box .ans-line { width: 100%; min-width: clamp(32px, 3.2vw, 56px); height: 2.5px; }
+.arena-math-box .add-term-btn {
+width: clamp(26px, 2.4vw, 40px); height: clamp(26px, 2.4vw, 40px);
+font-size: clamp(16px, 1.8vw, 28px);
+}
+.arena-numpad { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(4px, 0.5vw, 8px); }
+.arena-numpad .key-btn {
+font-size: clamp(18px, 2.2vw, 34px); padding: clamp(5px, 0.8vh, 12px) 0;
+min-height: clamp(36px, 5.2vh, 68px); border-radius: 9px;
+}
+.arena-stun-mask {
+position: absolute; inset: 0; background: rgba(15, 23, 42, 0.82); z-index: 20;
+display: none; align-items: center; justify-content: center; flex-direction: column;
+color: #fde047; font-size: 18px; font-weight: 900; gap: 4px;
+}
+.arena-stun-mask.show { display: flex; }
+
+.host-lv-select {
+padding: 6px 10px; border-radius: 8px; border: 2px solid #fde047;
+background: #1e293b; color: #fde047; font-size: 13px; font-weight: 900; cursor: pointer;
+}
+.host-hero-slot.warned::after {
+content: '⚠️'; position: absolute; top: -18px; left: 50%; transform: translateX(-50%);
+font-size: 20px; filter: drop-shadow(0 0 8px #ef4444); animation: pulseWarn 0.6s infinite alternate; z-index: 30;
+}
+.host-hero-slot.resting { opacity: 0.45; filter: grayscale(0.85); }
+.host-hero-slot.resting::after {
+content: '💤休整'; position: absolute; top: -14px; left: 50%; transform: translateX(-50%);
+background: #0f172a; color: #93c5fd; border: 1px solid #38bdf8; border-radius: 6px;
+font-size: 10px; font-weight: 900; padding: 1px 5px; white-space: nowrap; z-index: 30;
+}
+.host-telegraph-banner {
+position: absolute; top: 10px; left: 50%; transform: translateX(-50%); z-index: 40;
+background: rgba(153, 27, 27, 0.92); border: 2px solid #fde047; border-radius: 10px;
+padding: 6px 14px; color: #fff; font-size: 14px; font-weight: 900; display: none;
+box-shadow: 0 0 18px rgba(239, 68, 68, 0.75); white-space: nowrap;
+}
+.host-telegraph-banner.show { display: block; animation: pulseWarn 0.65s infinite alternate; }
+#raid-telegraph-overlay {
+position: absolute; inset: 0; z-index: 65; pointer-events: none;
+display: none; flex-direction: column; align-items: center; justify-content: center;
+background: rgba(185, 28, 28, 0.24);
+}
+#raid-telegraph-overlay.show { display: flex; animation: pulseWarn 0.65s infinite alternate; }
+#raid-telegraph-overlay svg {
+width: 72%; height: 72%; max-width: 240px; max-height: 240px;
+filter: drop-shadow(0 0 18px rgba(239, 68, 68, 0.9));
+}
+#raid-telegraph-text {
+margin-top: -6px; background: rgba(127, 29, 29, 0.94); border: 2px solid #fde047;
+color: #fff; font-size: 13px; font-weight: 900; padding: 3px 10px; border-radius: 999px;
+}
+#raid-resting-banner {
+position: absolute; inset: 0; z-index: 68; pointer-events: none;
+display: none; flex-direction: column; align-items: center; justify-content: center;
+background: rgba(15, 23, 42, 0.68); text-align: center; padding: 12px; gap: 6px;
+}
+#raid-resting-banner.show { display: flex; }
+.resting-title { font-size: 20px; font-weight: 900; color: #93c5fd; text-shadow: 0 2px 6px #000; }
+.resting-sub { font-size: 13px; font-weight: bold; color: #fde047; background: rgba(30, 41, 59, 0.9); border: 1.5px solid #38bdf8; border-radius: 8px; padding: 5px 10px; }
+@keyframes pulseWarn {
+from { opacity: 0.78; transform: scale(0.98); }
+to { opacity: 1; transform: scale(1.03); }
+}
 </style>
 </head>
 <body>
@@ -624,6 +895,7 @@ body.host-mode #app { width: 100vw !important; height: 100dvh !important; transf
 <div class="input-group"><label>🔹 安全密碼</label><input type="password" id="login-pass" value="1234"></div>
 <button class="primary-btn" onclick="handleLogin()">⚡ 啟動連線</button>
 <button class="primary-btn raid-host-open-btn" onclick="openRaidHost()">🔥 開啟討伐戰 (HOST)</button>
+<button class="primary-btn arena-open-btn" onclick="openArenaMode()">⚔️ 英雄競技場 (1v1 對戰)</button>
 <div id="login-msg" class="status-msg"></div>
 </div>
 </div>
@@ -641,6 +913,10 @@ body.host-mode #app { width: 100vw !important; height: 100dvh !important; transf
 <span class="host-pin-code" id="host-pin-code">------</span>
 </div>
 <div class="host-actions">
+<select class="host-lv-select" id="host-raid-level" onchange="changeHostRaidLevel()">
+<option value="1">討伐 LV 1 (1600×人)</option>
+<option value="2">討伐 LV 2 (2400×人・預告技)</option>
+</select>
 <button class="host-ctrl-btn" id="host-start-btn" onclick="startHostRaid()">▶ 開始討伐</button>
 <button class="host-ctrl-btn danger" onclick="exitRaidHost()">結束 / 返回</button>
 </div>
@@ -648,6 +924,7 @@ body.host-mode #app { width: 100vw !important; height: 100dvh !important; transf
 
 
 <div class="host-battle-stage" id="host-battle-stage">
+<div class="host-telegraph-banner" id="host-telegraph-banner">⚠️ BOSS 預告攻擊！</div>
 <div class="host-stage-badge">
 <span>🦸‍♂️ 參戰特工：<span id="host-player-count" style="color:#4ade80;">0 / 30</span></span>
 <span id="host-boss-hp-rule" style="font-size:12px;color:#cbd5e1;font-weight:bold;">HP = 1600 × 10人</span>
@@ -825,6 +1102,18 @@ body.host-mode #app { width: 100vw !important; height: 100dvh !important; transf
 
 <div class="enemy-container" id="enemy-container"></div>
 <canvas id="vfx-canvas"></canvas>
+<div id="raid-telegraph-overlay">
+<svg viewBox="0 0 120 110" aria-hidden="true">
+<path d="M60 10 L110 96 Q113 102 106 102 L14 102 Q7 102 10 96 Z" fill="rgba(255,255,255,0.12)" stroke="#ef0000" stroke-width="11" stroke-linejoin="round"/>
+<line x1="60" y1="40" x2="60" y2="70" stroke="#ef0000" stroke-width="11" stroke-linecap="round"/>
+<circle cx="60" cy="85" r="6" fill="#ef0000"/>
+</svg>
+<div id="raid-telegraph-text">⚠️ BOSS 預告攻擊！</div>
+</div>
+<div id="raid-resting-banner">
+<div class="resting-title">💤 英雄休整中</div>
+<div class="resting-sub" id="raid-resting-progress">答對簡易題目復活：0 / 4（每題回復 25% HP）</div>
+</div>
 <div class="skill-info-box" id="skill-info-box"></div>
 </div>
 
@@ -872,6 +1161,75 @@ body.host-mode #app { width: 100vw !important; height: 100dvh !important; transf
 
 
 <!-- 算草紙 UI -->
+<div id="arena-dual-deck">
+<div class="arena-ctrl-side p1" id="arena-side-0">
+<div class="arena-stun-mask" id="arena-stun-0">⚡ 麻痺／束縛中！</div>
+<div class="arena-ctrl-header"><span id="arena-hdr-0">🔵 藍方</span><span id="arena-phase-0">📝 解題中</span></div>
+<div class="arena-sub-row" id="arena-sub-0">
+<button class="arena-sub-btn" id="arena-sub-0-1" data-side="0" data-act="subskill" data-val="1">技1</button>
+<button class="arena-sub-btn" id="arena-sub-0-2" data-side="0" data-act="subskill" data-val="2">技2</button>
+<button class="arena-sub-btn" id="arena-sub-0-3" data-side="0" data-act="subskill" data-val="3">技3</button>
+<button class="arena-sub-btn" id="arena-sub-0-4" data-side="0" data-act="subskill" data-val="4">技4</button>
+</div>
+<div class="arena-act-row">
+<button class="arena-act-btn" id="arena-act-0-atk" data-side="0" data-act="action" data-val="attack" disabled>⚔️ 攻擊</button>
+<button class="arena-act-btn" id="arena-act-0-heal" data-side="0" data-act="action" data-val="heal" disabled>💚 治療</button>
+<button class="arena-act-btn" id="arena-act-0-skill" data-side="0" data-act="action" data-val="skill" disabled>⚡ 技能</button>
+</div>
+<div class="arena-log-line" id="arena-log-0">請解題累積 JP，答對即刻出招！</div>
+<div class="arena-math-area">
+<div class="arena-math-box" id="arena-math-0"></div>
+<div class="arena-numpad">
+<button class="key-btn" data-side="0" data-act="digit" data-val="1">1</button>
+<button class="key-btn" data-side="0" data-act="digit" data-val="2">2</button>
+<button class="key-btn" data-side="0" data-act="digit" data-val="3">3</button>
+<button class="key-btn" data-side="0" data-act="digit" data-val="4">4</button>
+<button class="key-btn" data-side="0" data-act="digit" data-val="5">5</button>
+<button class="key-btn" data-side="0" data-act="digit" data-val="6">6</button>
+<button class="key-btn" data-side="0" data-act="digit" data-val="7">7</button>
+<button class="key-btn" data-side="0" data-act="digit" data-val="8">8</button>
+<button class="key-btn" data-side="0" data-act="digit" data-val="9">9</button>
+<button class="key-btn key-clear" data-side="0" data-act="clear" data-val="">清除</button>
+<button class="key-btn" data-side="0" data-act="digit" data-val="0">0</button>
+<button class="key-btn key-submit" data-side="0" data-act="submit" data-val="">確定</button>
+</div>
+</div>
+</div>
+<div class="arena-ctrl-side p2" id="arena-side-1">
+<div class="arena-stun-mask" id="arena-stun-1">⚡ 麻痺／束縛中！</div>
+<div class="arena-ctrl-header"><span id="arena-hdr-1">🔴 紅方</span><span id="arena-phase-1">📝 解題中</span></div>
+<div class="arena-sub-row" id="arena-sub-1">
+<button class="arena-sub-btn" id="arena-sub-1-1" data-side="1" data-act="subskill" data-val="1">技1</button>
+<button class="arena-sub-btn" id="arena-sub-1-2" data-side="1" data-act="subskill" data-val="2">技2</button>
+<button class="arena-sub-btn" id="arena-sub-1-3" data-side="1" data-act="subskill" data-val="3">技3</button>
+<button class="arena-sub-btn" id="arena-sub-1-4" data-side="1" data-act="subskill" data-val="4">技4</button>
+</div>
+<div class="arena-act-row">
+<button class="arena-act-btn" id="arena-act-1-atk" data-side="1" data-act="action" data-val="attack" disabled>⚔️ 攻擊</button>
+<button class="arena-act-btn" id="arena-act-1-heal" data-side="1" data-act="action" data-val="heal" disabled>💚 治療</button>
+<button class="arena-act-btn" id="arena-act-1-skill" data-side="1" data-act="action" data-val="skill" disabled>⚡ 技能</button>
+</div>
+<div class="arena-log-line" id="arena-log-1">請解題累積 JP，答對即刻出招！</div>
+<div class="arena-math-area">
+<div class="arena-math-box" id="arena-math-1"></div>
+<div class="arena-numpad">
+<button class="key-btn" data-side="1" data-act="digit" data-val="1">1</button>
+<button class="key-btn" data-side="1" data-act="digit" data-val="2">2</button>
+<button class="key-btn" data-side="1" data-act="digit" data-val="3">3</button>
+<button class="key-btn" data-side="1" data-act="digit" data-val="4">4</button>
+<button class="key-btn" data-side="1" data-act="digit" data-val="5">5</button>
+<button class="key-btn" data-side="1" data-act="digit" data-val="6">6</button>
+<button class="key-btn" data-side="1" data-act="digit" data-val="7">7</button>
+<button class="key-btn" data-side="1" data-act="digit" data-val="8">8</button>
+<button class="key-btn" data-side="1" data-act="digit" data-val="9">9</button>
+<button class="key-btn key-clear" data-side="1" data-act="clear" data-val="">清除</button>
+<button class="key-btn" data-side="1" data-act="digit" data-val="0">0</button>
+<button class="key-btn key-submit" data-side="1" data-act="submit" data-val="">確定</button>
+</div>
+</div>
+</div>
+</div>
+
 <div id="scratchpad-layer">
 <div id="scratchpad-wrapper">
 <div id="scratchpad-toolbar">
@@ -890,6 +1248,37 @@ body.host-mode #app { width: 100vw !important; height: 100dvh !important; transf
 
 
 <!-- 討伐戰等待開戰遮罩 -->
+<div class="arena-setup-overlay" id="arena-setup-overlay">
+<div class="arena-setup-title">⚔️ 復仇者英雄競技場</div>
+<div class="arena-setup-sub">左右兩邊輸入班別及學號（免密碼），讀取雙方英雄進行 1v1 分數對戰！</div>
+<div class="arena-sides-grid">
+<div class="arena-side-card p1">
+<div class="arena-side-badge">🔵 藍方 (左)</div>
+<div class="arena-preview" id="arena-p1-preview">請在下方選擇班別及班號<br>讀取英雄出戰</div>
+<div class="arena-side-err" id="arena-p1-err"></div>
+<div class="arena-input-row">
+<select id="arena-p1-cls"><option value="5A">5A</option><option value="5B">5B</option><option value="5C">5C</option><option value="5D">5D</option><option value="老師">老師</option></select>
+<select id="arena-p1-no"><option value="1" selected>1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option><option value="11">11</option><option value="12">12</option><option value="13">13</option><option value="14">14</option><option value="15">15</option><option value="16">16</option><option value="17">17</option><option value="18">18</option><option value="19">19</option><option value="20">20</option><option value="21">21</option><option value="22">22</option><option value="23">23</option><option value="24">24</option><option value="25">25</option><option value="26">26</option><option value="27">27</option><option value="28">28</option><option value="29">29</option><option value="30">30</option><option value="31">31</option><option value="32">32</option><option value="33">33</option><option value="34">34</option><option value="35">35</option></select>
+</div>
+<button class="arena-load-btn p1" onclick="loadArenaFighter(0)">讀取藍方英雄</button>
+</div>
+<div class="arena-side-card p2">
+<div class="arena-side-badge">🔴 紅方 (右)</div>
+<div class="arena-preview" id="arena-p2-preview">請在下方選擇班別及班號<br>讀取英雄出戰</div>
+<div class="arena-side-err" id="arena-p2-err"></div>
+<div class="arena-input-row">
+<select id="arena-p2-cls"><option value="5A">5A</option><option value="5B">5B</option><option value="5C">5C</option><option value="5D">5D</option><option value="老師">老師</option></select>
+<select id="arena-p2-no"><option value="1">1</option><option value="2" selected>2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option><option value="11">11</option><option value="12">12</option><option value="13">13</option><option value="14">14</option><option value="15">15</option><option value="16">16</option><option value="17">17</option><option value="18">18</option><option value="19">19</option><option value="20">20</option><option value="21">21</option><option value="22">22</option><option value="23">23</option><option value="24">24</option><option value="25">25</option><option value="26">26</option><option value="27">27</option><option value="28">28</option><option value="29">29</option><option value="30">30</option><option value="31">31</option><option value="32">32</option><option value="33">33</option><option value="34">34</option><option value="35">35</option></select>
+</div>
+<button class="arena-load-btn p2" onclick="loadArenaFighter(1)">讀取紅方英雄</button>
+</div>
+</div>
+<div class="arena-footer-btns">
+<button class="primary-btn" id="arena-start-btn" style="flex:1;margin-top:0;" disabled onclick="startArenaMatch()">⚔️ 開始對戰</button>
+<button class="primary-btn" style="width:110px;margin-top:0;background:#475569;border-color:#94a3b8;" onclick="exitArenaBattle()">返回首頁</button>
+</div>
+</div>
+
 <div id="raid-wait-overlay">
 <div style="font-size:48px;">🔥</div>
 <div style="font-size:22px;font-weight:900;color:#fde047;">已加入討伐戰！</div>
@@ -1047,18 +1436,18 @@ return `${prefix} ${name}`;
 }
 
 const MISSION_DATA = [
-{ name: '紐約保衛戰', power: 100, reward: 120, bg: BATTLE_BGS[0], speaker: '尼克·福瑞', story: '特工！齊塔瑞先鋒部隊已經突破曼哈頓防線，立刻運用分數乘法能量阻止他們！', boss: { name: '齊塔瑞指揮官', icon: 'https://pmath-lab.github.io/fraction_m/marvel_foe1.png' } },
-{ name: '九頭蛇基地', power: 160, reward: 180, bg: BATTLE_BGS[1], speaker: '瑪莉亞·希爾', story: '偵測到九頭蛇在雪地基地秘密測試能量武器，請立即潛入並瓦解敵軍！', boss: { name: '紅骷髏殘影', icon: 'https://pmath-lab.github.io/fraction_m/marvel_foe2.png' } },
-{ name: '蘇科維亞危機', power: 240, reward: 260, bg: BATTLE_BGS[2], speaker: '鋼鐵人', story: '奧創的機械大軍正在集結！小心，從這關開始首領戰將全面啟用 1-20 進階題！', boss: { name: '奧創主機', icon: 'https://pmath-lab.github.io/fraction_m/marvel_foe3.png' } },
-{ name: '瓦干達前線', power: 340, reward: 360, bg: BATTLE_BGS[3], speaker: '黑豹特使', story: '外星先鋒衛正猛攻瓦干達能量護盾，展現復仇者的最強實力吧！', boss: { name: '暗夜比鄰星', icon: 'https://pmath-lab.github.io/fraction_m/marvel_foe4.png' } },
-{ name: '阿斯嘉彩虹橋', power: 460, reward: 480, bg: BATTLE_BGS[4], speaker: '海姆達爾', story: '火巨人與冰霜巨魔侵入九界通道，守護阿斯嘉的榮耀就靠你了！', boss: { name: '洛基幻影', icon: 'https://pmath-lab.github.io/fraction_m/marvel_foe5.png' } },
-{ name: '泰坦星決戰', power: 600, reward: 650, bg: BATTLE_BGS[5], speaker: '奇異博士', story: '在 1400 萬種未來中，只有精準計算分數的英雄才能擊敗無限寶石的威脅！', boss: { name: '黑曜獵手', icon: 'https://pmath-lab.github.io/fraction_m/marvel_foe6.png' } },
-{ name: '量子領域突圍', power: 780, reward: 850, bg: BATTLE_BGS[6], speaker: '蟻人', story: '量子通道出現時空異常，敵軍戰力大幅飆升，集中精神破解每一道算式！', boss: { name: '征服者康幻象', icon: 'https://pmath-lab.github.io/fraction_m/marvel_foe7.png' } },
-{ name: '復仇者總部終局', power: 980, reward: 1100, bg: BATTLE_BGS[7], speaker: '尼克·福瑞', story: '終局之戰正式打響！所有特工全力以赴，迎戰宇宙級終極威脅！', boss: { name: '薩諾斯分身', icon: 'https://pmath-lab.github.io/fraction_m/marvel_foe8.png' } },
-{ name: '黑暗維度裂縫', power: 1200, reward: 1400, bg: BATTLE_BGS[8], speaker: '奇異博士', story: '多元宇宙邊界出現黑暗裂縫，神秘強敵正在吞噬時間與空間！', boss: { name: '多瑪暮化身', icon: 'https://pmath-lab.github.io/fraction_m/marvel_foe9.png' } },
-{ name: '虛無之地圍城', power: 1450, reward: 1750, bg: BATTLE_BGS[9], speaker: '雷神索爾', story: '宇宙海盜與軍團聯手封鎖虛無之地，以雷霆之勢突破重圍吧！', boss: { name: '指控者羅南', icon: 'https://pmath-lab.github.io/fraction_m/marvel_foe10.png' } },
-{ name: '死亡神域審判', power: 1750, reward: 2150, bg: BATTLE_BGS[10], speaker: '海姆達爾', story: '古老的死亡神力再次甦醒，唯有最精密的分數運算能斬斷宿命！', boss: { name: '死亡女神海拉', icon: 'https://pmath-lab.github.io/fraction_m/marvel_foe11.png' } },
-{ name: '無限多元終戰', power: 2100, reward: 2600, bg: BATTLE_BGS[11], speaker: '尼克·福瑞', story: '這是最終試煉！集合全復仇者之力，擊敗統治多元宇宙的終極霸主！', boss: { name: '無限奧創', icon: 'https://pmath-lab.github.io/fraction_m/marvel_foe12.png' } }
+{ name: '紐約保衛戰', power: 5, reward: 120, bg: BATTLE_BGS[0], speaker: '尼克·福瑞', story: '特工！齊塔瑞先鋒部隊已經突破曼哈頓防線，立刻運用分數乘法能量阻止他們！', boss: { name: '齊塔瑞指揮官', icon: 'https://pmath-lab.github.io/fraction_m/marvel_foe1.png' } },
+{ name: '九頭蛇基地', power: 10, reward: 180, bg: BATTLE_BGS[1], speaker: '瑪莉亞·希爾', story: '偵測到九頭蛇在雪地基地秘密測試能量武器，請立即潛入並瓦解敵軍！', boss: { name: '紅骷髏殘影', icon: 'https://pmath-lab.github.io/fraction_m/marvel_foe2.png' } },
+{ name: '蘇科維亞危機', power: 20, reward: 260, bg: BATTLE_BGS[2], speaker: '鋼鐵人', story: '奧創的機械大軍正在集結！小心，從這關開始首領戰將全面啟用 1-20 進階題！', boss: { name: '奧創主機', icon: 'https://pmath-lab.github.io/fraction_m/marvel_foe3.png' } },
+{ name: '瓦干達前線', power: 40, reward: 360, bg: BATTLE_BGS[3], speaker: '黑豹特使', story: '外星先鋒衛正猛攻瓦干達能量護盾，展現復仇者的最強實力吧！', boss: { name: '暗夜比鄰星', icon: 'https://pmath-lab.github.io/fraction_m/marvel_foe4.png' } },
+{ name: '阿斯嘉彩虹橋', power: 60, reward: 480, bg: BATTLE_BGS[4], speaker: '海姆達爾', story: '火巨人與冰霜巨魔侵入九界通道，守護阿斯嘉的榮耀就靠你了！', boss: { name: '洛基幻影', icon: 'https://pmath-lab.github.io/fraction_m/marvel_foe5.png' } },
+{ name: '泰坦星決戰', power: 120, reward: 650, bg: BATTLE_BGS[5], speaker: '奇異博士', story: '在 1400 萬種未來中，只有精準計算分數的英雄才能擊敗無限寶石的威脅！', boss: { name: '黑曜獵手', icon: 'https://pmath-lab.github.io/fraction_m/marvel_foe6.png' } },
+{ name: '量子領域突圍', power: 200, reward: 850, bg: BATTLE_BGS[6], speaker: '蟻人', story: '量子通道出現時空異常，敵軍戰力大幅飆升，集中精神破解每一道算式！', boss: { name: '征服者康幻象', icon: 'https://pmath-lab.github.io/fraction_m/marvel_foe7.png' } },
+{ name: '復仇者總部終局', power: 400, reward: 1100, bg: BATTLE_BGS[7], speaker: '尼克·福瑞', story: '終局之戰正式打響！所有特工全力以赴，迎戰宇宙級終極威脅！', boss: { name: '薩諾斯分身', icon: 'https://pmath-lab.github.io/fraction_m/marvel_foe8.png' } },
+{ name: '黑暗維度裂縫', power: 600, reward: 1400, bg: BATTLE_BGS[8], speaker: '奇異博士', story: '多元宇宙邊界出現黑暗裂縫，神秘強敵正在吞噬時間與空間！', boss: { name: '多瑪暮化身', icon: 'https://pmath-lab.github.io/fraction_m/marvel_foe9.png' } },
+{ name: '虛無之地圍城', power: 800, reward: 1750, bg: BATTLE_BGS[9], speaker: '雷神索爾', story: '宇宙海盜與軍團聯手封鎖虛無之地，以雷霆之勢突破重圍吧！', boss: { name: '指控者羅南', icon: 'https://pmath-lab.github.io/fraction_m/marvel_foe10.png' } },
+{ name: '死亡神域審判', power: 1000, reward: 2150, bg: BATTLE_BGS[10], speaker: '海姆達爾', story: '古老的死亡神力再次甦醒，唯有最精密的分數運算能斬斷宿命！', boss: { name: '死亡女神海拉', icon: 'https://pmath-lab.github.io/fraction_m/marvel_foe11.png' } },
+{ name: '無限多元終戰', power: 1200, reward: 2600, bg: BATTLE_BGS[11], speaker: '尼克·福瑞', story: '這是最終試煉！集合全復仇者之力，擊敗統治多元宇宙的終極霸主！', boss: { name: '無限奧創', icon: 'https://pmath-lab.github.io/fraction_m/marvel_foe12.png' } }
 ];
 
 
@@ -1085,7 +1474,7 @@ allyHp: 100, allyMaxHp: 100, allyJp: 0,
 enemies: [], targetPhase: false, pendingAction: null, pendingSkillNum: null, selectedTarget: null,
 subMenuMode: null, healTargetPhase: false, pendingHealParam: 0,
 missionMoneyEarned: 0,
-isRaid: false, raidPin: null, raidTotalDmg: 0, raidTotalHeal: 0, raidTotalCorrect: 0, pendingRaidCorrect: 0,
+isRaid: false, raidPin: null, raidTotalDmg: 0, raidTotalHeal: 0, raidTotalCorrect: 0, pendingRaidCorrect: 0, isResting: false, restCorrectCount: 0,
 quizDiff: { tier: 'small', smallDoneCount: 0, hadErrorThisQ: false },
 buffs: { shieldHp: 0, shieldTurns: 0, shieldPct: 0, atkUpTurns: 0, atkUpPct: 0, atkFlatTurns: 0, atkFlatBonus: 0, staFlatTurns: 0, staFlatBonus: 0, blockHits: 0, dodgeUpTurns: 0, dodgeUpPct: 0, guaranteeCounter: 0, guaranteedDodgeHits: 0, teamDodgeOnceCount: 0, teamDodgeOncePct: 30, repairQuestions: 0, atkBoostCharges: 0, atkBoostPct: 30, doctorTurns: 0 }
 };
@@ -1098,7 +1487,7 @@ stepStage: 0, awardedSteps: new Set()
 
 
 let raidHost = {
-pin: null, status: 'idle', timer: null, seenLogs: new Set(), lastRaid: null, resultShown: false
+pin: null, status: 'idle', timer: null, seenLogs: new Set(), lastRaid: null, resultShown: false, heroPositions: {}
 };
 let currentRaidResultData = null;
 let currentRaidResultTab = 'dmg';
@@ -1125,7 +1514,7 @@ resizeViewport();
 function resizeViewport() {
 const app = document.getElementById('app');
 if (!app) return;
-if (document.body.classList.contains('host-mode')) {
+if (document.body.classList.contains('host-mode') || document.body.classList.contains('arena-fullscreen')) {
 app.style.transform = 'none';
 return;
 }
@@ -1656,6 +2045,7 @@ document.getElementById('raid-wait-overlay').classList.remove('show');
 
 battle.isRaid = false;
 battle.raidPin = null;
+battle.enemies = [];
 battle.missionIndex = missionIdx;
 battle.wave = 1;
 battle.phase = 'math';
@@ -1757,6 +2147,7 @@ unitEl.classList.toggle('selected', isTargeted);
 }
 
 function renderEnemies() {
+if (arena.active && arena.started) { renderArenaStage(); return; }
 const container = document.getElementById('enemy-container');
 container.innerHTML = '';
 const allTarget = isAllTargetMode();
@@ -1784,6 +2175,12 @@ container.appendChild(div);
 
 
 function updateBattleBars() {
+if (arena.active && arena.started) {
+const cur = arena.fighters[arena.turn];
+if (cur) { cur.hp = battle.allyHp; cur.jp = battle.allyJp; }
+renderArenaStage();
+return;
+}
 const hpPct = Math.max(0, Math.min(100, (battle.allyHp / battle.allyMaxHp) * 100));
 const jpPct = Math.max(0, Math.min(100, (battle.allyJp / 10) * 100));
 const statusTags = [];
@@ -1918,7 +2315,7 @@ setTimeout(() => p.remove(), 550);
 
 
 function updateActionButtons() {
-const canAct = battle.phase === 'action' && !battle.busy;
+const canAct = battle.phase === 'action' && !battle.busy && !battle.isResting;
 document.getElementById('act-attack').disabled = !canAct;
 document.getElementById('act-defend').disabled = !canAct;
 document.getElementById('act-skill').disabled = !canAct;
@@ -3178,12 +3575,7 @@ allyBox.classList.remove('die-anim');
 
 
 if (battle.isRaid) {
-// 討伐戰戰敗可立即重整復活繼續作戰
-battle.allyHp = battle.allyMaxHp;
-battle.allyJp = 0;
-updateBattleBars();
-showPassiveTag('♻️緊急治療 重返戰場');
-setBattleLog('♻️ 緊急治療完成！重新投入討伐戰！');
+enterRaidRestingState();
 } else {
 battle.busy = false;
 showModal('戰敗撤退', `英雄暫時力竭，已保留本任務累計獲得的 $${battle.missionMoneyEarned} 資金！`, {
@@ -3297,6 +3689,13 @@ await proceedAfterVictory();
 
 
 function handleBattleRetreat() {
+if (arena.active) {
+showModal('離開競技場', '確定要結束本場 1v1 競技場並返回首頁嗎？', {
+showCancel: true,
+onClose: ok => { if (ok) exitArenaBattle(); }
+});
+return;
+}
 if (battle.isRaid) {
 showModal('離開討伐戰', '確定要離開目前的討伐戰嗎？', {
 showCancel: true,
@@ -3317,7 +3716,38 @@ return !battle.isRaid && battle.wave === 5 && battle.missionIndex >= 2;
 }
 
 
+function generateSimpleMathQuestion() {
+// 休整狀態專用簡易題目：數字 <= 6，純整數×真分數或真分數×真分數，易於心算約簡
+let q = null;
+for (let attempt = 0; attempt < 200; attempt++) {
+const type = Math.random() < 0.55 ? 1 : 2;
+let n1, d1, n2, d2;
+if (type === 1) {
+d1 = 1; n1 = randInt(2, 6); d2 = randInt(2, 6); n2 = randInt(1, d2 - 1);
+} else {
+d1 = randInt(2, 6); n1 = randInt(1, d1 - 1); d2 = randInt(2, 6); n2 = randInt(1, d2 - 1);
+}
+if (gcd(n1, d1) > 1 || gcd(n2, d2) > 1) continue;
+if (gcd(n1, d2) === 1 && gcd(n2, d1) === 1) continue;
+const rawN = n1 * n2, rawD = d1 * d2, g = gcd(rawN, rawD);
+const ansN = rawN / g, ansD = rawD / g;
+q = { type, n1, d1, n2, d2, w2: 0, impN2: n2, ansN, ansD, ansW: Math.floor(ansN / ansD), ansRem: ansN % ansD };
+break;
+}
+if (!q) q = { type: 1, n1: 4, d1: 1, n2: 1, d2: 2, w2: 0, impN2: 1, ansN: 2, ansD: 1, ansW: 2, ansRem: 0 };
+battle.quizDiff.hadErrorThisQ = false;
+quiz.q = q;
+quiz.rows = [createBlankRow(1)];
+quiz.activeRow = 0; quiz.activeTerm = 0; quiz.activeField = 'w';
+quiz.awardedSteps = new Set();
+renderMathDisplay();
+}
+
 function generateMathQuestion() {
+if (battle.isRaid && battle.isResting) {
+generateSimpleMathQuestion();
+return;
+}
 const useLarge = isBossForcedLarge() || battle.quizDiff.tier === 'large';
 const wantReducible = Math.random() < (30 / 31); // 30:1 可約簡：無法約簡比例
 const maxN = useLarge ? 20 : 10;
@@ -3568,6 +3998,16 @@ const q = quiz.q;
 if (simpN !== q.ansN || simpD !== q.ansD) {
 // 答錯處理：紀錄動態難度錯誤 + 敵人破防反擊
 battle.quizDiff.hadErrorThisQ = true;
+if (arena.active && arena.started) {
+setBattleLog('❌ 計算有誤！失去本次行動機會，換對手回合！');
+await sleep(750);
+await advanceArenaTurn();
+return;
+}
+if (battle.isRaid && battle.isResting) {
+setBattleLog('❌ 計算有誤，請再試一次！（休整中不會受到 Boss 攻擊）');
+return;
+}
 setBattleLog('❌ 計算有誤！敵人趁機發動攻擊！');
 await executeEnemyTurn(true);
 return;
@@ -3668,6 +4108,40 @@ spawnLightParticle(jpGain);
 if (battle.isRaid) {
 battle.raidTotalCorrect = (battle.raidTotalCorrect || 0) + 1;
 battle.pendingRaidCorrect = (battle.pendingRaidCorrect || 0) + 1;
+
+// 休整狀態：每答對 1 條簡易題目回復 25% HP，答對 4 條滿血復活返回戰場（期間不可行動）
+if (battle.isResting) {
+battle.restCorrectCount = (battle.restCorrectCount || 0) + 1;
+battle.allyHp = Math.min(battle.allyMaxHp, Math.round(battle.allyMaxHp * Math.min(1, battle.restCorrectCount * 0.25)));
+SoundFX.playHeal();
+VFXEngine.playSelfEffect('heal');
+showPassiveTag(`💤休整回復 +25% HP (${battle.restCorrectCount}/4)`);
+updateBattleBars();
+updateRestingBanner();
+
+if (battle.restCorrectCount >= 4) {
+battle.isResting = false;
+battle.restCorrectCount = 0;
+battle.allyHp = battle.allyMaxHp;
+updateRestingBanner();
+SoundFX.playLevelUp();
+showComicSFX('REVIVE!');
+showPassiveTag('🔥 滿血復活！重返戰場！');
+sendToGAS({ action: 'updateRaidRestState', pin: battle.raidPin, rowIndex: student.rowIndex, isResting: false, curHp: battle.allyHp, maxHp: battle.allyMaxHp });
+battle.phase = 'math';
+updateBattleBars();
+updateActionButtons();
+generateMathQuestion();
+setBattleLog('🔥 休整完成，滿血復活返回討伐戰！請繼續解題出招！');
+} else {
+sendToGAS({ action: 'updateRaidRestState', pin: battle.raidPin, rowIndex: student.rowIndex, isResting: true, curHp: battle.allyHp, maxHp: battle.allyMaxHp });
+battle.phase = 'math';
+updateActionButtons();
+generateSimpleMathQuestion();
+setBattleLog(`💤 休整回復 25% HP！再答對 ${4 - battle.restCorrectCount} 題即可復活返回戰場！`);
+}
+return;
+}
 }
 
 
@@ -4081,6 +4555,11 @@ let projectiles = [], slashes = [], roarArcs = [], fissures = [], webs = [], pil
 let animId = null, running = false;
 const MAX_PARTICLES = 280;
 
+function getVfxScale() {
+if (!canvas || !canvas.width) return 1;
+return Math.max(1, Math.min(2.6, canvas.width / 460));
+}
+
 function resize() {
 canvas = document.getElementById(canvasId);
 if (!canvas) return;
@@ -4106,13 +4585,14 @@ setTimeout(() => { stage.style.transform = ''; }, 190);
 }
 
 function burstParticles(x, y, palette, count, speedMax, shape = 'circle', gravity = 0) {
+const S = getVfxScale();
 for (let i = 0; i < count; i++) {
 const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.45;
-const speed = 1.8 + Math.random() * speedMax;
+const speed = (1.8 + Math.random() * speedMax) * (0.7 + 0.3 * S);
 pushParticle({
-x, y, vx: Math.cos(angle) * speed, vy: Math.sin(angle) * speed - (gravity > 0 ? 2.5 : 0),
-size: 2.5 + Math.random() * 4.2, color: palette[i % palette.length],
-life: 1.0, decay: 0.025 + Math.random() * 0.022, shape, gravity
+x, y, vx: Math.cos(angle) * speed, vy: Math.sin(angle) * speed - (gravity > 0 ? 2.5 * S : 0),
+size: (2.5 + Math.random() * 4.2) * S, color: palette[i % palette.length],
+life: 1.0, decay: 0.025 + Math.random() * 0.022, shape, gravity: gravity * S
 });
 }
 }
@@ -4481,6 +4961,7 @@ ctx.stroke();
 function loop() {
 if (!ctx || !canvas) { running = false; return; }
 ctx.clearRect(0, 0, canvas.width, canvas.height);
+const S = getVfxScale();
 
 // 暗場對比層
 for (let i = flashes.length - 1; i >= 0; i--) {
@@ -4515,7 +4996,7 @@ for (let i = pillars.length - 1; i >= 0; i--) {
 const pl = pillars[i];
 ctx.save();
 ctx.globalAlpha = pl.life * 0.65;
-const w = pl.w * pl.life;
+const w = pl.w * S * pl.life;
 ctx.fillStyle = pl.color;
 ctx.fillRect(pl.x - w / 2, 0, w, pl.y + 30);
 ctx.fillStyle = pl.core;
@@ -4532,10 +5013,10 @@ ctx.save();
 ctx.globalAlpha = fs.life;
 ctx.lineCap = 'round';
 ctx.strokeStyle = fs.color;
-ctx.lineWidth = 8 * fs.life;
+ctx.lineWidth = 8 * S * fs.life;
 drawLightningPath(fs.sx, fs.sy, fs.tx, fs.ty, 6);
 ctx.strokeStyle = fs.glow;
-ctx.lineWidth = 3 * fs.life;
+ctx.lineWidth = 3 * S * fs.life;
 drawLightningPath(fs.sx, fs.sy, fs.tx, fs.ty, 6);
 ctx.restore();
 fs.life -= 0.045;
@@ -4552,12 +5033,12 @@ ctx.lineCap = 'round';
 ctx.shadowBlur = 14;
 ctx.shadowColor = ra.color;
 ctx.strokeStyle = ra.color;
-ctx.lineWidth = ra.width * ra.life;
+ctx.lineWidth = ra.width * S * ra.life;
 ctx.beginPath();
 ctx.arc(ra.x, ra.y, ra.r, ra.ang - ra.spread * 0.5, ra.ang + ra.spread * 0.5);
 ctx.stroke();
 ctx.strokeStyle = ra.core;
-ctx.lineWidth = Math.max(1.5, ra.width * 0.4 * ra.life);
+ctx.lineWidth = Math.max(1.5, ra.width * 0.4 * S * ra.life);
 ctx.beginPath();
 ctx.arc(ra.x, ra.y, ra.r * 0.94, ra.ang - ra.spread * 0.45, ra.ang + ra.spread * 0.45);
 ctx.stroke();
@@ -4578,15 +5059,15 @@ for (let s = 0; s < spokes; s++) {
 const a = (Math.PI * 2 * s) / spokes;
 ctx.beginPath();
 ctx.moveTo(wb.x, wb.y);
-ctx.lineTo(wb.x + Math.cos(a) * wb.r, wb.y + Math.sin(a) * wb.r);
+ctx.lineTo(wb.x + Math.cos(a) * wb.r * S, wb.y + Math.sin(a) * wb.r * S);
 ctx.stroke();
 }
 [0.38, 0.7, 1.0].forEach(scale => {
 ctx.beginPath();
 for (let s = 0; s <= spokes; s++) {
 const a = (Math.PI * 2 * s) / spokes;
-const px = wb.x + Math.cos(a) * wb.r * scale;
-const py = wb.y + Math.sin(a) * wb.r * scale;
+const px = wb.x + Math.cos(a) * wb.r * S * scale;
+const py = wb.y + Math.sin(a) * wb.r * S * scale;
 if (s === 0) ctx.moveTo(px, py);
 else ctx.lineTo(px, py);
 }
@@ -4608,16 +5089,16 @@ ctx.shadowBlur = 12;
 ctx.shadowColor = sl.color;
 ctx.strokeStyle = sl.color;
 ctx.lineCap = 'round';
-ctx.lineWidth = sl.width * sl.life;
+ctx.lineWidth = sl.width * S * sl.life;
 ctx.beginPath();
-ctx.moveTo(-sl.len * 0.5, 0);
-ctx.quadraticCurveTo(0, -sl.len * 0.18, sl.len * 0.5, 0);
+ctx.moveTo(-sl.len * S * 0.5, 0);
+ctx.quadraticCurveTo(0, -sl.len * S * 0.18, sl.len * S * 0.5, 0);
 ctx.stroke();
 ctx.strokeStyle = sl.core;
-ctx.lineWidth = Math.max(1.5, sl.width * 0.35 * sl.life);
+ctx.lineWidth = Math.max(1.5, sl.width * 0.35 * S * sl.life);
 ctx.beginPath();
-ctx.moveTo(-sl.len * 0.45, 0);
-ctx.quadraticCurveTo(0, -sl.len * 0.16, sl.len * 0.45, 0);
+ctx.moveTo(-sl.len * S * 0.45, 0);
+ctx.quadraticCurveTo(0, -sl.len * S * 0.16, sl.len * S * 0.45, 0);
 ctx.stroke();
 ctx.restore();
 sl.life -= 0.075;
@@ -4642,6 +5123,7 @@ ctx.save();
 if (pr.kind === 'shield') {
 pr.spin = (pr.spin || 0) + 0.45;
 ctx.translate(x, y);
+ctx.scale(S, S);
 ctx.rotate(pr.spin);
 ctx.fillStyle = '#dc2626'; ctx.beginPath(); ctx.arc(0, 0, pr.size, 0, Math.PI * 2); ctx.fill();
 ctx.fillStyle = '#f8fafc'; ctx.beginPath(); ctx.arc(0, 0, pr.size * 0.72, 0, Math.PI * 2); ctx.fill();
@@ -4650,6 +5132,7 @@ ctx.fillStyle = '#1d4ed8'; ctx.beginPath(); ctx.arc(0, 0, pr.size * 0.3, 0, Math
 } else if (pr.kind === 'hammer') {
 pr.spin = (pr.spin || 0) + 0.5;
 ctx.translate(x, y);
+ctx.scale(S, S);
 ctx.rotate(pr.spin);
 ctx.fillStyle = '#92400e'; ctx.fillRect(-3, 2, 6, pr.size * 0.9);
 ctx.fillStyle = '#cbd5e1'; ctx.strokeStyle = '#60a5fa'; ctx.lineWidth = 2;
@@ -4657,6 +5140,7 @@ ctx.fillRect(-pr.size * 0.65, -pr.size * 0.45, pr.size * 1.3, pr.size * 0.65);
 ctx.strokeRect(-pr.size * 0.65, -pr.size * 0.45, pr.size * 1.3, pr.size * 0.65);
 } else if (pr.kind === 'arrow') {
 ctx.translate(x, y);
+ctx.scale(S, S);
 ctx.rotate(ang);
 ctx.shadowBlur = 10; ctx.shadowColor = pr.color || '#c084fc';
 ctx.strokeStyle = pr.color || '#c084fc'; ctx.lineWidth = 3.5;
@@ -4665,6 +5149,7 @@ ctx.fillStyle = '#ffffff';
 ctx.beginPath(); ctx.moveTo(pr.size + 6, 0); ctx.lineTo(pr.size - 4, -5); ctx.lineTo(pr.size - 4, 5); ctx.closePath(); ctx.fill();
 } else if (pr.kind === 'missile') {
 ctx.translate(x, y);
+ctx.scale(S, S);
 ctx.rotate(ang);
 ctx.fillStyle = '#e2e8f0'; ctx.fillRect(-8, -3, 14, 6);
 ctx.fillStyle = '#f97316'; ctx.beginPath(); ctx.arc(-9, 0, 5, 0, Math.PI * 2); ctx.fill();
@@ -4675,6 +5160,7 @@ ctx.beginPath(); ctx.moveTo(pr.sx, pr.sy); ctx.lineTo(x, y); ctx.stroke();
 ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.arc(x, y, 5, 0, Math.PI * 2); ctx.fill();
 } else if (pr.kind === 'dart') {
 ctx.translate(x, y);
+ctx.scale(S, S);
 ctx.rotate(ang);
 ctx.shadowBlur = 10; ctx.shadowColor = '#38bdf8';
 ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 4;
@@ -4692,11 +5178,11 @@ ctx.lineCap = 'round';
 ctx.shadowBlur = 18;
 ctx.shadowColor = b.color;
 ctx.strokeStyle = b.color;
-ctx.lineWidth = b.width * b.life;
+ctx.lineWidth = b.width * S * b.life;
 if (b.lightning) drawLightningPath(b.sx, b.sy, b.tx, b.ty);
 else { ctx.beginPath(); ctx.moveTo(b.sx, b.sy); ctx.lineTo(b.tx, b.ty); ctx.stroke(); }
 ctx.strokeStyle = b.core;
-ctx.lineWidth = Math.max(1.5, b.width * 0.45 * b.life);
+ctx.lineWidth = Math.max(1.5, b.width * 0.45 * S * b.life);
 if (b.lightning) drawLightningPath(b.sx, b.sy, b.tx, b.ty, 6);
 else { ctx.beginPath(); ctx.moveTo(b.sx, b.sy); ctx.lineTo(b.tx, b.ty); ctx.stroke(); }
 ctx.restore();
@@ -4707,11 +5193,11 @@ if (b.life <= 0) beams.splice(i, 1);
 // 衝擊波
 for (let i = shockwaves.length - 1; i >= 0; i--) {
 const sw = shockwaves[i];
-sw.r += (sw.maxR - sw.r) * 0.25;
+sw.r += (sw.maxR * S - sw.r) * 0.25;
 ctx.save();
 ctx.globalAlpha = sw.life;
 ctx.strokeStyle = sw.color;
-ctx.lineWidth = 4 * sw.life;
+ctx.lineWidth = 4 * S * sw.life;
 ctx.beginPath();
 ctx.arc(sw.x, sw.y, sw.r, 0, Math.PI * 2);
 ctx.stroke();
@@ -4723,7 +5209,7 @@ if (sw.life <= 0) shockwaves.splice(i, 1);
 // 六角形能量護盾罩
 for (let i = hexShields.length - 1; i >= 0; i--) {
 const hs = hexShields[i];
-hs.r += (hs.maxR - hs.r) * 0.22;
+hs.r += (hs.maxR * S - hs.r) * 0.22;
 ctx.save();
 ctx.globalAlpha = hs.life * 0.3;
 ctx.fillStyle = hs.color;
@@ -4966,7 +5452,9 @@ return BATTLE_BGS[num % BATTLE_BGS.length];
 async function openRaidHost() {
 const msg = document.getElementById('login-msg');
 msg.innerText = '🔥 正在建立討伐戰房間...';
-const res = await sendToGAS({ action: 'createRaid', bossName: '終極薩諾斯', bossIcon: RAID_BOSS_IMG });
+const selLvEl = document.getElementById('host-raid-level');
+if (selLvEl) { selLvEl.value = '1'; selLvEl.disabled = false; }
+const res = await sendToGAS({ action: 'createRaid', bossName: '終極薩諾斯', bossIcon: RAID_BOSS_IMG, raidLevel: 1 });
 if (!res.success) {
 msg.innerText = '❌ ' + (res.message || '建立失敗');
 return;
@@ -4975,6 +5463,7 @@ msg.innerText = '';
 raidHost.pin = res.pin;
 raidHost.status = 'waiting';
 raidHost.seenLogs = new Set();
+raidHost.heroPositions = {};
 raidHost.lastRaid = res.raid;
 raidHost.resultShown = false;
 
@@ -4997,7 +5486,7 @@ raidHost.timer = setInterval(pollHostRaid, 2200);
 
 async function pollHostRaid() {
 if (!raidHost.pin) return;
-const res = await sendToGAS({ action: 'getRaidState', pin: raidHost.pin });
+const res = await sendToGAS({ action: 'getRaidState', pin: raidHost.pin, isHost: true });
 if (!res.success || !res.raid) return;
 raidHost.lastRaid = res.raid;
 renderHostRaid(res.raid);
@@ -5011,12 +5500,26 @@ showHostRaidResult(res.raid);
 }
 
 
+async function changeHostRaidLevel() {
+if (!raidHost.pin) return;
+const sel = document.getElementById('host-raid-level');
+const lv = Number(sel ? sel.value : 1) === 2 ? 2 : 1;
+const res = await sendToGAS({ action: 'setRaidLevel', pin: raidHost.pin, raidLevel: lv });
+if (res && res.success && res.raid) {
+raidHost.lastRaid = res.raid;
+renderHostRaid(res.raid);
+}
+}
+
 async function startHostRaid() {
 if (!raidHost.pin) return;
 const btn = document.getElementById('host-start-btn');
+const sel = document.getElementById('host-raid-level');
+const lv = Number(sel ? sel.value : 1) === 2 ? 2 : 1;
 btn.disabled = true;
 btn.innerText = '⚔️ 討伐進行中';
-const res = await sendToGAS({ action: 'startRaid', pin: raidHost.pin });
+if (sel) sel.disabled = true;
+const res = await sendToGAS({ action: 'startRaid', pin: raidHost.pin, raidLevel: lv });
 if (res.success && res.raid) {
 raidHost.lastRaid = res.raid;
 renderHostRaid(res.raid);
@@ -5045,7 +5548,11 @@ function renderHostRaid(raid) {
 const count = raid.players.length;
 const effCount = Math.max(10, count);
 document.getElementById('host-player-count').innerText = `${count} / 30`;
-document.getElementById('host-boss-hp-rule').innerText = `HP = 1600 × ${effCount}人${count < 10 ? ' (不足10人以10人計)' : ''}`;
+const rLv = (raid.bossStats && Number(raid.bossStats.raidLevel) === 2) ? 2 : 1;
+const hpUnit = rLv === 2 ? 2400 : 1600;
+const selLv = document.getElementById('host-raid-level');
+if (selLv) { selLv.value = String(rLv); selLv.disabled = raid.status !== 'waiting'; }
+document.getElementById('host-boss-hp-rule').innerText = `LV ${rLv}｜HP = ${hpUnit} × ${effCount}人${count < 10 ? ' (不足10人以10人計)' : ''}`;
 document.getElementById('host-status-label').innerText =
 raid.status === 'waiting' ? '等待學生加入中...' :
 raid.status === 'active' ? '⚔️ 全員討伐激戰中！' :
@@ -5068,27 +5575,51 @@ document.getElementById('host-boss-stats-row').innerHTML = `
 <div class="host-stat-pill">運氣<span>${bs.luk}</span></div>`;
 
 
-// 左下角 3 排 × 10 列緊密交錯站位（預留 30 人，每位至少 >60% 不重疊）
+// 戰場範圍內隨機散開站位（每位玩家首次入場隨機分配並固定位置，避免重疊過密並依前後景深排序）
 const zone = document.getElementById('host-heroes-zone');
 zone.innerHTML = '';
-for (let i = 0; i < 30; i++) {
-const row = Math.floor(i / 10);
-const col = i % 10;
-const leftPct = col * 8.6 + (row % 2 === 1 ? 4.0 : 0);
-const topPct = row * 28;
-const pl = raid.players[i];
+if (!raidHost.heroPositions) raidHost.heroPositions = {};
+const existingCoords = Object.values(raidHost.heroPositions);
+
+function allocateHeroPosition(rowKey) {
+if (raidHost.heroPositions[rowKey]) return raidHost.heroPositions[rowKey];
+let best = { leftPct: 4 + Math.random() * 78, topPct: 2 + Math.random() * 64 };
+let bestMinDist = -1;
+for (let attempt = 0; attempt < 28; attempt++) {
+const cand = { leftPct: 3 + Math.random() * 80, topPct: 2 + Math.random() * 66 };
+if (existingCoords.length === 0) { best = cand; break; }
+let minDist = Infinity;
+for (let k = 0; k < existingCoords.length; k++) {
+const dx = (cand.leftPct - existingCoords[k].leftPct) * 1.1;
+const dy = (cand.topPct - existingCoords[k].topPct) * 0.75;
+const d = Math.hypot(dx, dy);
+if (d < minDist) minDist = d;
+}
+if (minDist > bestMinDist) {
+bestMinDist = minDist;
+best = cand;
+}
+if (minDist >= 13) break;
+}
+raidHost.heroPositions[rowKey] = best;
+existingCoords.push(best);
+return best;
+}
+
+raid.players.forEach(pl => {
+const pos = allocateHeroPosition(String(pl.rowIndex));
 const slot = document.createElement('div');
-slot.className = `host-hero-slot ${pl ? '' : 'empty-slot'}`;
-slot.style.left = `${leftPct}%`;
-slot.style.top = `${topPct}%`;
-slot.style.zIndex = 10 + row * 10 + col;
-if (pl) {
+const activeBossAtks = (raid.bossStats && Array.isArray(raid.bossStats.bossAttacks)) ? raid.bossStats.bossAttacks.filter(a => Date.now() < a.hitAt) : [];
+const isWarned = !pl.isResting && activeBossAtks.some(a => Array.isArray(a.targetRows) && a.targetRows.includes(Number(pl.rowIndex)));
+slot.className = `host-hero-slot ${pl.isResting ? 'resting' : ''} ${isWarned ? 'warned' : ''}`;
 slot.id = `host-hero-row-${pl.rowIndex}`;
+slot.style.left = `${pos.leftPct.toFixed(1)}%`;
+slot.style.top = `${pos.topPct.toFixed(1)}%`;
+slot.style.zIndex = 10 + Math.round(pos.topPct);
 const img = (HERO_DATA[pl.hero] || HERO_DATA['美國隊長']).img;
 slot.innerHTML = `<div class="host-hero-tag">${pl.name}</div><img class="host-hero-img" src="${img}" alt="${pl.hero}">`;
-}
 zone.appendChild(slot);
-}
+});
 
 
 // 播放新行動特效
@@ -5119,6 +5650,23 @@ return `<div>⚔️ <b style="color:#fde047;">${lg.playerName}</b> 施放【${lg
 }).join('');
 }
 
+
+// 討伐戰 LV 2 BOSS 預告橫幅
+const hostTeleEl = document.getElementById('host-telegraph-banner');
+if (hostTeleEl) {
+const nowTs = Date.now();
+const pendingAtks = (raid.bossStats && Array.isArray(raid.bossStats.bossAttacks)) ? raid.bossStats.bossAttacks.filter(a => nowTs < a.hitAt) : [];
+if (raid.status === 'active' && pendingAtks.length > 0) {
+const soonest = pendingAtks.sort((a, b) => a.hitAt - b.hitAt)[0];
+const secLeft = Math.max(1, Math.ceil((soonest.hitAt - nowTs) / 1000));
+hostTeleEl.innerText = soonest.type === 'all'
+? `🚨 BOSS 全體攻擊預告！${secLeft} 秒後轟擊全場！`
+: `⚠️ BOSS 鎖定 ${soonest.targetRows.length} 位特工！${secLeft} 秒後發動攻擊！`;
+hostTeleEl.classList.add('show');
+} else {
+hostTeleEl.classList.remove('show');
+}
+}
 
 // TOP 3 MVP
 const top3 = [...raid.players].sort((a, b) => (b.totalDmg || 0) - (a.totalDmg || 0)).slice(0, 3);
@@ -5202,7 +5750,7 @@ sb.style.color = '#0f172a';
 sb.innerText = `🛡️ 獲得護盾 ${log.shieldAmount}`;
 targetEl.appendChild(sb);
 setTimeout(() => { targetEl.classList.remove('acting'); sb.remove(); }, 1050);
-}, 1500 + idx * 320);
+}, 780);
 });
 }
 
@@ -5224,7 +5772,7 @@ db.style.color = '#0f172a';
 db.innerText = `💨 +${log.teamDodgePct || 30}%迴避`;
 targetEl.appendChild(db);
 setTimeout(() => { targetEl.classList.remove('acting'); db.remove(); }, 1050);
-}, 1300 + idx * 140);
+}, 780);
 });
 }
 
@@ -5246,7 +5794,7 @@ rb.style.color = '#0f172a';
 rb.innerText = `🔧 獲得修復(${log.repairQuestions || 2}題)`;
 targetEl.appendChild(rb);
 setTimeout(() => { targetEl.classList.remove('acting'); rb.remove(); }, 1050);
-}, 1500 + idx * 320);
+}, 780);
 });
 }
 
@@ -5268,7 +5816,7 @@ ab.style.color = '#0f172a';
 ab.innerText = `⚡ 攻擊+${log.thorAtkFlat || 5}(${log.thorAtkTurns || 2}回)`;
 targetEl.appendChild(ab);
 setTimeout(() => { targetEl.classList.remove('acting'); ab.remove(); }, 1050);
-}, 1200 + idx * 120);
+}, 780);
 });
 }
 
@@ -5312,7 +5860,7 @@ hb.style.color = '#052e16';
 hb.innerText = log.teamHealJp > 0 ? `🏹 +${log.teamHealAmount}HP +${log.teamHealJp}JP` : `💉 +${log.teamHealAmount} HP`;
 targetEl.appendChild(hb);
 setTimeout(() => { targetEl.classList.remove('acting'); hb.remove(); }, 1050);
-}, 1100 + idx * 100);
+}, 780);
 });
 }
 
@@ -5434,6 +5982,14 @@ document.getElementById('screen-battle').classList.add('raid-mode');
 
 battle.isRaid = true;
 battle.raidPin = raid.pin;
+battle.isResting = false;
+battle.restCorrectCount = 0;
+battle.enemies = [];
+raidClient.resolvedAttackIds = new Set();
+raidClient.clockOffset = 0;
+updateRestingBanner();
+const teleOv = document.getElementById('raid-telegraph-overlay');
+if (teleOv) teleOv.classList.remove('show');
 battle.raidTotalDmg = 0;
 battle.raidTotalHeal = 0;
 battle.raidTotalCorrect = 0;
@@ -5473,7 +6029,9 @@ showScreen('screen-battle');
 
 
 clearInterval(raidClient.timer);
+clearInterval(raidClient.uiTimer);
 raidClient.timer = setInterval(pollClientRaid, 2500);
+raidClient.uiTimer = setInterval(syncRaidTelegraphUI, 500);
 }
 
 
@@ -5498,7 +6056,7 @@ document.getElementById('raid-boss-hp-bar').style.width = `${Math.max(0, Math.mi
 
 
 const bs = raid.bossStats || { atk: 10, sta: 10, int: 10, agi: 10, luk: 10 };
-if (battle.enemies.length === 0) {
+if (battle.enemies.length !== 1 || !battle.enemies[0].isRaidBoss || battle.enemies[0].icon !== raidBossImg || battle.enemies[0].name !== raid.bossName) {
 battle.enemies = [{
 name: raid.bossName, icon: raidBossImg,
 maxHp: raid.bossMaxHp, hp: raid.bossHp,
@@ -5506,12 +6064,16 @@ atk: Math.max(6, Math.round(bs.atk * 0.55)),
 sta: Math.max(1, Math.round(bs.sta * 0.5)),
 int: Math.max(1, Math.round(bs.int * 0.5)),
 agi: Math.max(1, Math.round(bs.agi * 0.4)),
-alive: raid.bossHp > 0, isBoss: true, weakenTurns: 0, stunTurns: 0, armorBreakTurns: 0
+alive: raid.bossHp > 0, isBoss: true, isRaidBoss: true, weakenTurns: 0, stunTurns: 0, armorBreakTurns: 0
 }];
 renderEnemies();
 } else {
 battle.enemies[0].maxHp = raid.bossMaxHp;
 battle.enemies[0].hp = raid.bossHp;
+battle.enemies[0].atk = Math.max(6, Math.round(bs.atk * 0.55));
+battle.enemies[0].sta = Math.max(1, Math.round(bs.sta * 0.5));
+battle.enemies[0].int = Math.max(1, Math.round(bs.int * 0.5));
+battle.enemies[0].agi = Math.max(1, Math.round(bs.agi * 0.4));
 battle.enemies[0].alive = raid.bossHp > 0;
 }
 
@@ -5591,6 +6153,8 @@ setBattleLog(jpBonus > 0 ? `🏹 獲得【${b.from || '鷹眼'}】精準援護�
 }
 
 
+syncRaidTelegraphUI();
+
 if (raid.status === 'victory' || raid.status === 'ended') {
 clearInterval(raidClient.timer);
 raidClient.timer = null;
@@ -5607,10 +6171,93 @@ isWin ? '🏆 討伐勝利！' : '🛑 討伐戰結束',
 }
 
 
+function updateRestingBanner() {
+const el = document.getElementById('raid-resting-banner');
+const txt = document.getElementById('raid-resting-progress');
+if (!el) return;
+if (battle.isRaid && battle.isResting) {
+el.classList.add('show');
+if (txt) txt.innerText = `答對簡易題目復活：${battle.restCorrectCount || 0} / 4（每題回復 25% HP，不會受到攻擊）`;
+const teleOv = document.getElementById('raid-telegraph-overlay');
+if (teleOv) teleOv.classList.remove('show');
+} else {
+el.classList.remove('show');
+}
+}
+
+function enterRaidRestingState() {
+battle.isResting = true;
+battle.restCorrectCount = 0;
+battle.allyHp = 0;
+battle.allyJp = 0;
+battle.phase = 'math';
+battle.busy = false;
+battle.targetPhase = false;
+clearSelfHealAim();
+hideSkillMenus();
+updateBattleBars();
+updateActionButtons();
+updateRestingBanner();
+showPassiveTag('💤 進入休整狀態（答對4題復活）');
+setBattleLog('💤 英雄進入休整狀態！不會再被攻擊，答對 4 條簡易題目即可滿血復活！');
+generateSimpleMathQuestion();
+sendToGAS({ action: 'updateRaidRestState', pin: battle.raidPin, rowIndex: student.rowIndex, isResting: true, curHp: 0, maxHp: battle.allyMaxHp });
+}
+
+function syncRaidTelegraphUI() {
+const teleOv = document.getElementById('raid-telegraph-overlay');
+const teleTxt = document.getElementById('raid-telegraph-text');
+if (!teleOv || !battle.isRaid || !raidClient.lastRaid) return;
+const raid = raidClient.lastRaid;
+if (raid.status !== 'active' || battle.isResting || !student) {
+teleOv.classList.remove('show');
+return;
+}
+if (!raidClient.resolvedAttackIds) raidClient.resolvedAttackIds = new Set();
+const attacks = (raid.bossStats && Array.isArray(raid.bossStats.bossAttacks)) ? raid.bossStats.bossAttacks : [];
+const estServerNow = Date.now() + (raidClient.clockOffset || 0);
+const myRow = Number(student.rowIndex);
+
+let activeWarning = null;
+for (let i = 0; i < attacks.length; i++) {
+const a = attacks[i];
+if (!a || !a.id || raidClient.resolvedAttackIds.has(a.id)) continue;
+if (!Array.isArray(a.targetRows) || !a.targetRows.includes(myRow)) continue;
+if (estServerNow >= a.hitAt) {
+raidClient.resolvedAttackIds.add(a.id);
+executeRaidBossTelegraphStrike(a);
+} else {
+if (!activeWarning || a.hitAt < activeWarning.hitAt) activeWarning = a;
+}
+}
+
+if (activeWarning && !battle.isResting) {
+const sec = Math.max(1, Math.ceil((activeWarning.hitAt - estServerNow) / 1000));
+if (teleTxt) {
+teleTxt.innerText = activeWarning.type === 'all'
+? `🚨 BOSS 全體攻擊預告！${sec} 秒後命中！`
+: `⚠️ BOSS 鎖定攻擊預告！${sec} 秒後命中！`;
+}
+teleOv.classList.add('show');
+} else {
+teleOv.classList.remove('show');
+}
+}
+
+async function executeRaidBossTelegraphStrike(atkObj) {
+if (!battle.isRaid || battle.isResting || battle.allyHp <= 0) return;
+const teleOv = document.getElementById('raid-telegraph-overlay');
+if (teleOv) teleOv.classList.remove('show');
+const label = atkObj.type === 'all' ? 'BOSS 全體大招' : 'BOSS 預告攻擊';
+showPassiveTag(`💥 ${label} 命中！`);
+await executeEnemyTurn(false);
+}
+
 async function pollClientRaid() {
 if (!battle.isRaid || !raidClient.pin) return;
 const res = await sendToGAS({ action: 'getRaidState', pin: raidClient.pin });
 if (res && res.success && res.raid) {
+if (res.serverTime) raidClient.clockOffset = Number(res.serverTime) - Date.now();
 applyRaidStateToClient(res.raid);
 }
 }
@@ -5618,8 +6265,15 @@ applyRaidStateToClient(res.raid);
 
 function exitRaidBattle() {
 clearInterval(raidClient.timer);
+clearInterval(raidClient.uiTimer);
 raidClient.timer = null;
+raidClient.uiTimer = null;
 raidClient.pin = null;
+battle.isResting = false;
+battle.restCorrectCount = 0;
+updateRestingBanner();
+const teleOvExit = document.getElementById('raid-telegraph-overlay');
+if (teleOvExit) teleOvExit.classList.remove('show');
 raidClient.appliedBuffIds = new Set();
 battle.isRaid = false;
 battle.raidPin = null;
@@ -5630,6 +6284,777 @@ document.getElementById('raid-wait-overlay').classList.remove('show');
 backToLobby();
 }
 
+
+// ================= 英雄競技場 (左右同步即時 1v1 對戰系統) =================
+let arena = {
+active: false,
+started: false,
+ended: false,
+fighters: [null, null],
+savedStudent: null
+};
+
+function makeFreshBuffs() {
+return {
+shieldHp: 0, shieldTurns: 0, shieldPct: 0, atkUpTurns: 0, atkUpPct: 0,
+atkFlatTurns: 0, atkFlatBonus: 0, staFlatTurns: 0, staFlatBonus: 0,
+blockHits: 0, dodgeUpTurns: 0, dodgeUpPct: 0, guaranteeCounter: 0,
+guaranteedDodgeHits: 0, teamDodgeOnceCount: 0, teamDodgeOncePct: 30,
+repairQuestions: 0, atkBoostCharges: 0, atkBoostPct: 30, doctorTurns: 0,
+stunUntil: 0, weakenTurns: 0, armorBreakTurns: 0
+};
+}
+
+function generateArenaQuestionObj(diffState) {
+const useLarge = diffState.tier === 'large';
+const wantReducible = Math.random() < (30 / 31);
+const maxN = useLarge ? 20 : 10;
+let q = null;
+for (let attempt = 0; attempt < 400; attempt++) {
+const type = randInt(1, 3);
+let n1, d1, n2, d2, w2 = 0;
+if (type === 1) { d1 = 1; n1 = randInt(2, maxN); d2 = randInt(2, maxN); n2 = randInt(1, d2 - 1); }
+else if (type === 2) { d1 = randInt(2, maxN); n1 = randInt(1, d1 - 1); d2 = randInt(2, maxN); n2 = randInt(1, d2 - 1); }
+else { d1 = randInt(2, maxN); n1 = randInt(1, d1 - 1); w2 = randInt(1, useLarge ? 4 : 3); d2 = randInt(2, maxN); n2 = randInt(1, d2 - 1); }
+if (gcd(n1, d1) > 1 || gcd(n2, d2) > 1) continue;
+const impN2 = w2 * d2 + n2;
+const canCross = gcd(n1, d2) > 1 || gcd(impN2, d1) > 1;
+if (wantReducible && !canCross) continue;
+if (!wantReducible && canCross) continue;
+if (useLarge && Math.max(n1, d1, impN2, d2) <= 10) continue;
+const rawN = n1 * impN2, rawD = d1 * d2, g = gcd(rawN, rawD);
+const ansN = rawN / g, ansD = rawD / g;
+q = { type, n1, d1, n2, d2, w2, impN2, ansN, ansD, ansW: Math.floor(ansN / ansD), ansRem: ansN % ansD };
+break;
+}
+if (!q) q = { type: 2, n1: 3, d1: 4, n2: 2, d2: 9, w2: 0, impN2: 2, ansN: 1, ansD: 6, ansW: 0, ansRem: 1 };
+return { q, rows: [createBlankRow(1)], activeRow: 0, activeTerm: 0, activeField: 'w', awardedSteps: new Set() };
+}
+
+function openArenaMode() {
+arena.active = true;
+arena.started = false;
+arena.ended = false;
+arena.fighters = [null, null];
+arena.savedStudent = student;
+
+battle.isRaid = false;
+battle.raidPin = null;
+battle.busy = false;
+battle.enemies = [];
+clearSelfHealAim();
+hideSkillMenus();
+
+document.body.classList.add('arena-fullscreen');
+document.getElementById('screen-battle').classList.remove('raid-mode');
+document.getElementById('screen-battle').classList.add('arena-mode');
+document.getElementById('raid-wait-overlay').classList.remove('show');
+document.getElementById('battle-stage').style.backgroundImage = `url('${BATTLE_BGS[7]}')`;
+document.getElementById('stage-wave-badge').innerText = '⚔️ 英雄競技場 1v1';
+document.getElementById('battle-student-name').innerText = '雙人即時對戰競技場';
+document.getElementById('battle-money').innerText = 'PVP';
+resizeViewport();
+
+['p1', 'p2'].forEach(p => {
+document.getElementById(`arena-${p}-err`).innerText = '';
+document.getElementById(`arena-${p}-preview`).innerHTML = '請在下方選擇班別及班號<br>讀取英雄出戰';
+});
+document.getElementById('arena-start-btn').disabled = true;
+document.getElementById('arena-setup-overlay').classList.add('show');
+showScreen('screen-battle');
+}
+
+async function loadArenaFighter(sideIdx) {
+const tag = sideIdx === 0 ? 'p1' : 'p2';
+const cls = document.getElementById(`arena-${tag}-cls`).value;
+const no = document.getElementById(`arena-${tag}-no`).value.trim();
+const errEl = document.getElementById(`arena-${tag}-err`);
+const prevEl = document.getElementById(`arena-${tag}-preview`);
+
+if (!no) { errEl.innerText = '請選擇班號'; return; }
+errEl.innerText = '讀取中...';
+
+const res = await sendToGAS({ action: 'getArenaHero', cls, no });
+if (!res || !res.success || !res.fighter) {
+errEl.innerText = (res && res.message) ? res.message : '讀取失敗';
+return;
+}
+
+const f = res.fighter;
+ensureUpgradesStruct(f);
+const tempStudent = student;
+student = f;
+const eff = getEffectiveStats().total;
+const mods = getPlayerModifiers();
+student = tempStudent;
+
+arena.fighters[sideIdx] = {
+...f,
+effStats: eff,
+mods: mods,
+hp: eff.hp,
+maxHp: eff.hp,
+jp: 0,
+phase: 'math',
+busy: false,
+buffs: makeFreshBuffs(),
+quizDiff: { tier: 'small', smallDoneCount: 0 },
+quiz: null
+};
+
+const hImg = (HERO_DATA[f.hero] || HERO_DATA['美國隊長']).img;
+errEl.innerText = '';
+prevEl.innerHTML = `
+<img src="${hImg}" alt="${f.hero}">
+<div class="arena-preview-name">${f.className}(${f.classNo}) ${f.name}</div>
+<div style="color:#93c5fd;font-weight:bold;">${f.hero} LV.${f.heroLv || 1}</div>
+<div class="arena-preview-stats">生命 ${eff.hp}｜攻 ${eff.atk}｜防 ${eff.sta}<br>思 ${eff.int}｜敏 ${eff.agi}｜運 ${eff.luk}</div>`;
+
+document.getElementById('arena-start-btn').disabled = !(arena.fighters[0] && arena.fighters[1]);
+}
+
+function startArenaMatch() {
+if (!arena.fighters[0] || !arena.fighters[1]) return;
+arena.started = true;
+arena.ended = false;
+arena.fighters.forEach((f, idx) => {
+f.hp = f.maxHp;
+f.jp = 0;
+f.phase = 'math';
+f.busy = false;
+f.buffs = makeFreshBuffs();
+f.quizDiff = { tier: 'small', smallDoneCount: 0 };
+f.quiz = generateArenaQuestionObj(f.quizDiff);
+document.getElementById(`arena-stun-${idx}`).classList.remove('show');
+document.getElementById(`arena-sub-${idx}`).classList.remove('show');
+document.getElementById(`arena-log-${idx}`).innerText = '🔥 開始計數！答對立即獲得出招權！';
+});
+
+document.getElementById('arena-setup-overlay').classList.remove('show');
+renderArenaStage();
+renderArenaMath(0);
+renderArenaMath(1);
+updateArenaControls(0);
+updateArenaControls(1);
+}
+
+function formatArenaTags(buffs) {
+const tags = [];
+if (buffs.shieldHp > 0) tags.push(`🛡️${buffs.shieldHp}`);
+if (buffs.guaranteedDodgeHits > 0) tags.push(`🕷️必閃×${buffs.guaranteedDodgeHits}`);
+if (buffs.repairQuestions > 0) tags.push(`🔧修復×${buffs.repairQuestions}`);
+if (buffs.atkFlatTurns > 0) tags.push(`⚡攻+${buffs.atkFlatBonus}`);
+if (buffs.staFlatTurns > 0) tags.push(`💪體+${buffs.staFlatBonus}`);
+if (buffs.doctorTurns > 0) tags.push(`🩺醫生×${buffs.doctorTurns}`);
+return tags.length > 0 ? ' ' + tags.join(' ') : '';
+}
+
+function renderArenaStage() {
+const p1 = arena.fighters[0];
+const p2 = arena.fighters[1];
+if (!p1 || !p2) return;
+
+document.getElementById('stage-wave-badge').innerText = `⚔️ ${p1.name} VS ${p2.name}`;
+document.getElementById('battle-student-name').innerText = `🔵 ${p1.hero} VS 🔴 ${p2.hero}`;
+
+// 左側 P1
+const p1Img = (HERO_DATA[p1.hero] || HERO_DATA['美國隊長']).img;
+document.getElementById('ally-icon').innerHTML = `<img src="${p1Img}" alt="${p1.hero}">`;
+document.getElementById('ally-hp-text').innerText = `${p1.hp}/${p1.maxHp}${formatArenaTags(p1.buffs)}`;
+document.getElementById('ally-jp-text').innerText = `⚡ ${p1.jp}/10`;
+document.getElementById('ally-hp-bar').style.width = `${Math.max(0, Math.min(100, (p1.hp / p1.maxHp) * 100))}%`;
+document.getElementById('ally-jp-bar').style.width = `${Math.max(0, Math.min(100, (p1.jp / 10) * 100))}%`;
+document.getElementById('ally-box').classList.toggle('arena-active-turn', p1.phase === 'action');
+
+// 右側 P2
+const container = document.getElementById('enemy-container');
+const p2Img = (HERO_DATA[p2.hero] || HERO_DATA['美國隊長']).img;
+const p2HpPct = Math.max(0, Math.min(100, (p2.hp / p2.maxHp) * 100));
+const p2JpPct = Math.max(0, Math.min(100, (p2.jp / 10) * 100));
+container.innerHTML = `
+<div id="enemy-unit-0" class="enemy-unit boss-unit ${p2.hp > 0 ? '' : 'dead'} ${p2.phase === 'action' ? 'arena-active-turn' : ''}">
+<div class="hp-wrap" style="width:180px;">
+<div class="hp-label" style="display:flex;justify-content:space-between;color:#f8fafc;"><span>${p2.hp}/${p2.maxHp}${formatArenaTags(p2.buffs)}</span><span style="color:#60a5fa;">⚡ ${p2.jp}/10</span></div>
+<div class="hp-container"><div class="hp-fill" id="enemy-hp-bar-0" style="width:${p2HpPct}%"></div></div>
+<div class="jp-container"><div class="jp-fill" style="width:${p2JpPct}%"></div></div>
+</div>
+<div class="unit-avatar"><img src="${p2Img}" alt="${p2.hero}"></div>
+</div>`;
+
+document.getElementById('arena-hdr-0').innerText = `🔵 ${p1.className}(${p1.classNo}) ${p1.name} · ${p1.hero}`;
+document.getElementById('arena-hdr-1').innerText = `🔴 ${p2.className}(${p2.classNo}) ${p2.name} · ${p2.hero}`;
+}
+
+function updateArenaControls(sideIdx) {
+const f = arena.fighters[sideIdx];
+if (!f) return;
+const canAct = f.phase === 'action' && !f.busy && !arena.ended;
+document.getElementById(`arena-phase-${sideIdx}`).innerText = canAct ? '⚡ 可出招！' : '📝 解題中';
+const atkBtn = document.getElementById(`arena-act-${sideIdx}-atk`);
+const healBtn = document.getElementById(`arena-act-${sideIdx}-heal`);
+const skillBtn = document.getElementById(`arena-act-${sideIdx}-skill`);
+[atkBtn, healBtn, skillBtn].forEach(b => {
+b.disabled = !canAct;
+b.classList.toggle('ready', canAct);
+});
+
+const skills = HERO_DATA[f.hero].skills;
+for (let i = 1; i <= 4; i++) {
+const sk = skills[i - 1];
+const cost = getSkillCost(sk, i - 1);
+const btn = document.getElementById(`arena-sub-${sideIdx}-${i}`);
+btn.innerText = `${sk.n}\n⚡${cost}JP`;
+btn.disabled = !canAct || f.jp < cost;
+}
+if (!canAct) {
+document.getElementById(`arena-sub-${sideIdx}`).classList.remove('show');
+}
+}
+
+function renderArenaMath(sideIdx) {
+const f = arena.fighters[sideIdx];
+if (!f || !f.quiz) return;
+const qz = f.quiz;
+const q = qz.q;
+const el = document.getElementById(`arena-math-${sideIdx}`);
+let promptHtml = '';
+if (q.type === 1) {
+promptHtml = `<div class="math-row"><span>${q.n1}</span><span>×</span><div class="frac-box"><span>${q.n2}</span><span class="frac-den">${q.d2}</span></div></div>`;
+} else if (q.type === 2) {
+promptHtml = `<div class="math-row"><div class="frac-box"><span>${q.n1}</span><span class="frac-den">${q.d1}</span></div><span>×</span><div class="frac-box"><span>${q.n2}</span><span class="frac-den">${q.d2}</span></div></div>`;
+} else {
+promptHtml = `<div class="math-row"><div class="frac-box"><span>${q.n1}</span><span class="frac-den">${q.d1}</span></div><span>×</span><span>${q.w2}</span><div class="frac-box"><span>${q.n2}</span><span class="frac-den">${q.d2}</span></div></div>`;
+}
+
+let rowsHtml = '';
+qz.rows.forEach((row, rIdx) => {
+let termsHtml = '';
+row.terms.forEach((t, tIdx) => {
+if (tIdx > 0) termsHtml += row.locked ? `<span>×</span>` : `<span style="cursor:pointer;color:#fde047;" data-side="${sideIdx}" data-act="rmterm" data-row="${rIdx}">×</span>`;
+if (row.locked) {
+const wPart = t.w ? `<span>${t.w}</span>` : '';
+const fPart = (t.n || t.d) ? `<div class="frac-box"><span>${t.n}</span><span class="frac-den">${t.d}</span></div>` : '';
+termsHtml += `<div style="display:inline-flex;align-items:center;gap:2px;">${wPart}${fPart}</div>`;
+} else {
+const isW = qz.activeRow === rIdx && qz.activeTerm === tIdx && qz.activeField === 'w';
+const isN = qz.activeRow === rIdx && qz.activeTerm === tIdx && qz.activeField === 'n';
+const isD = qz.activeRow === rIdx && qz.activeTerm === tIdx && qz.activeField === 'd';
+termsHtml += `
+<div style="display:inline-flex;align-items:center;">
+<div class="ans-slot whole-slot ${isW ? 'focused' : ''}" data-side="${sideIdx}" data-act="focus" data-row="${rIdx}" data-term="${tIdx}" data-field="w">${t.w}</div>
+<div style="display:flex;flex-direction:column;align-items:center;">
+<div class="ans-slot ${isN ? 'focused' : ''}" data-side="${sideIdx}" data-act="focus" data-row="${rIdx}" data-term="${tIdx}" data-field="n">${t.n}</div>
+<div class="ans-line"></div>
+<div class="ans-slot ${isD ? 'focused' : ''}" data-side="${sideIdx}" data-act="focus" data-row="${rIdx}" data-term="${tIdx}" data-field="d">${t.d}</div>
+</div>
+</div>`;
+}
+});
+const addBtn = (!row.locked && row.terms.length < 2) ? `<div class="add-term-btn" data-side="${sideIdx}" data-act="addterm" data-row="${rIdx}">×</div>` : '';
+rowsHtml += `<div class="math-row"><span>=</span>${termsHtml}${addBtn}</div>`;
+});
+el.innerHTML = promptHtml + rowsHtml;
+}
+
+function arenaFocusSlot(sideIdx, r, t, field) {
+const f = arena.fighters[sideIdx];
+if (!f || !f.quiz || f.phase !== 'math' || f.quiz.rows[r].locked) return;
+f.quiz.activeRow = r; f.quiz.activeTerm = t; f.quiz.activeField = field;
+renderArenaMath(sideIdx);
+}
+
+function arenaAddTerm(sideIdx, r) {
+const f = arena.fighters[sideIdx];
+if (!f || !f.quiz || f.quiz.rows[r].locked || f.quiz.rows[r].terms.length >= 2) return;
+f.quiz.rows[r].terms.push({ w: '', n: '', d: '' });
+f.quiz.activeRow = r; f.quiz.activeTerm = 1; f.quiz.activeField = 'w';
+renderArenaMath(sideIdx);
+}
+
+function arenaRemoveSecondTerm(sideIdx, r) {
+const f = arena.fighters[sideIdx];
+if (!f || !f.quiz || f.quiz.rows[r].locked || f.quiz.rows[r].terms.length < 2) return;
+f.quiz.rows[r].terms.pop();
+f.quiz.activeRow = r; f.quiz.activeTerm = 0; f.quiz.activeField = 'w';
+renderArenaMath(sideIdx);
+}
+
+function arenaPressDigit(sideIdx, d) {
+const f = arena.fighters[sideIdx];
+if (!f || !f.quiz || f.phase !== 'math' || f.busy || arena.ended) return;
+if (Date.now() < f.buffs.stunUntil) return;
+const row = f.quiz.rows[f.quiz.activeRow];
+if (!row || row.locked) return;
+const term = row.terms[f.quiz.activeTerm];
+if (term[f.quiz.activeField].length < 4) {
+term[f.quiz.activeField] += d;
+renderArenaMath(sideIdx);
+}
+}
+
+function arenaClearSlot(sideIdx) {
+const f = arena.fighters[sideIdx];
+if (!f || !f.quiz || f.phase !== 'math' || f.busy || arena.ended) return;
+const row = f.quiz.rows[f.quiz.activeRow];
+if (!row || row.locked) return;
+const term = row.terms[f.quiz.activeTerm];
+if (term[f.quiz.activeField].length > 0) {
+term[f.quiz.activeField] = term[f.quiz.activeField].slice(0, -1);
+} else if (f.quiz.activeTerm === 1 && !term.w && !term.n && !term.d) {
+row.terms.pop();
+f.quiz.activeTerm = 0;
+f.quiz.activeField = 'w';
+}
+renderArenaMath(sideIdx);
+}
+
+function triggerArenaRepair(sideIdx, isFinal) {
+const f = arena.fighters[sideIdx];
+if (!f || f.buffs.repairQuestions <= 0) return;
+if (!isFinal && f.quiz.awardedSteps.has('repair_step')) return;
+if (!isFinal) f.quiz.awardedSteps.add('repair_step');
+const amt = Math.max(1, Math.round(f.maxHp * 0.1));
+f.hp = Math.min(f.maxHp, f.hp + amt);
+if (isFinal) f.buffs.repairQuestions = Math.max(0, f.buffs.repairQuestions - 1);
+SoundFX.playRepair();
+playArenaSelfVfx(sideIdx, 'repair');
+renderArenaStage();
+}
+
+function arenaSubmitMath(sideIdx) {
+const f = arena.fighters[sideIdx];
+if (!f || !f.quiz || f.phase !== 'math' || f.busy || arena.ended) return;
+if (Date.now() < f.buffs.stunUntil) return;
+const qz = f.quiz;
+const row = qz.rows[qz.activeRow];
+if (!row || row.locked) return;
+const logEl = document.getElementById(`arena-log-${sideIdx}`);
+
+if (row.terms.length === 2) {
+const t0 = row.terms[0], t1 = row.terms[1];
+if ((t0.w !== '' || t0.n !== '' || t0.d !== '') && t1.w === '' && t1.n === '' && t1.d === '') {
+row.terms.pop();
+qz.activeTerm = 0;
+renderArenaMath(sideIdx);
+}
+}
+
+const vals = row.terms.map(parseTermValue);
+if (vals.some(v => !v)) { logEl.innerText = '⚠️ 請輸入完整的分數或整數！'; return; }
+
+let prodN = 1, prodD = 1;
+vals.forEach(v => { prodN *= v.n; prodD *= v.d; });
+const g = gcd(prodN, prodD);
+const simpN = prodN / g, simpD = prodD / g;
+
+if (simpN !== qz.q.ansN || simpD !== qz.q.ansD) {
+logEl.innerText = '❌ 計算有誤！請檢查並重新輸入！';
+const box = document.getElementById(`arena-math-${sideIdx}`);
+box.classList.add('shake-anim');
+setTimeout(() => box.classList.remove('shake-anim'), 350);
+return;
+}
+
+if (row.terms.length === 2) {
+row.locked = true;
+let jpGain = 0;
+if (!qz.awardedSteps.has('step')) {
+qz.awardedSteps.add('step');
+jpGain = 1;
+f.jp = Math.min(10, f.jp + 1);
+renderArenaStage();
+}
+triggerArenaRepair(sideIdx, false);
+qz.rows.push(createBlankRow(1));
+qz.activeRow = qz.rows.length - 1; qz.activeTerm = 0; qz.activeField = 'w';
+renderArenaMath(sideIdx);
+logEl.innerText = jpGain > 0 ? '✨ 步驟正確 +1 JP！請繼續化簡！' : '✅ 步驟正確，請繼續計算！';
+return;
+}
+
+const term0 = row.terms[0], v0 = vals[0];
+const hasFrac = term0.n !== '' || term0.d !== '';
+let needMsg = '';
+if (hasFrac) {
+if (v0.rawD === 1) needMsg = '⚠️ 分母為 1，請寫成整數！';
+else if (gcd(v0.rawN, v0.rawD) > 1) needMsg = '✨ 數值正確，請約分至最簡！';
+else if (v0.rawW > 0 && v0.rawN >= v0.rawD) needMsg = '✨ 帶分數分數部分請化為真分數！';
+}
+if (needMsg) {
+row.locked = true;
+if (!qz.awardedSteps.has('step')) {
+qz.awardedSteps.add('step');
+f.jp = Math.min(10, f.jp + 1);
+renderArenaStage();
+}
+triggerArenaRepair(sideIdx, false);
+qz.rows.push(createBlankRow(1));
+qz.activeRow = qz.rows.length - 1; qz.activeTerm = 0; qz.activeField = 'w';
+renderArenaMath(sideIdx);
+logEl.innerText = needMsg;
+return;
+}
+
+// 答對最終答案！立即進入該側出招階段
+row.locked = true;
+renderArenaMath(sideIdx);
+if (f.quizDiff.tier === 'small') {
+f.quizDiff.smallDoneCount++;
+if (f.quizDiff.smallDoneCount >= 5) { f.quizDiff.tier = 'large'; f.quizDiff.smallDoneCount = 0; }
+} else {
+f.quizDiff.tier = 'small'; f.quizDiff.smallDoneCount = 0;
+}
+
+let jpGain = 2;
+if (f.mods.meditate > 0 && Math.random() * 100 < f.mods.meditate) jpGain += 1;
+f.jp = Math.min(10, f.jp + jpGain);
+triggerArenaRepair(sideIdx, true);
+f.phase = 'action';
+renderArenaStage();
+updateArenaControls(sideIdx);
+logEl.innerText = `🎉 答對 +${jpGain} JP！立即按上方【攻擊 / 治療 / 技能】！`;
+}
+
+function arenaChooseAction(sideIdx, type) {
+const f = arena.fighters[sideIdx];
+if (!f || f.phase !== 'action' || f.busy || arena.ended) return;
+const subEl = document.getElementById(`arena-sub-${sideIdx}`);
+if (type === 'skill') {
+subEl.classList.toggle('show');
+return;
+}
+subEl.classList.remove('show');
+if (type === 'attack') {
+executeArenaSideAttack(sideIdx, 'attack', null);
+} else if (type === 'heal') {
+executeArenaSideRest(sideIdx);
+}
+}
+
+function arenaUseSkill(sideIdx, num) {
+const f = arena.fighters[sideIdx];
+if (!f || f.phase !== 'action' || f.busy || arena.ended) return;
+document.getElementById(`arena-sub-${sideIdx}`).classList.remove('show');
+executeArenaSideAttack(sideIdx, 'skill', num);
+}
+
+function playArenaVfxBetween(attackerIdx, defenderIdx, skillName, isCrit) {
+VFXEngine.resize();
+const stage = document.getElementById('battle-stage');
+const leftEl = document.getElementById('ally-box');
+const rightEl = document.getElementById('enemy-unit-0');
+if (!stage || !leftEl || !rightEl) return;
+const sRect = stage.getBoundingClientRect();
+const lRect = leftEl.getBoundingClientRect();
+const rRect = rightEl.getBoundingClientRect();
+const lx = lRect.left - sRect.left + lRect.width * 0.55;
+const ly = lRect.top - sRect.top + lRect.height * 0.58;
+const rx = rRect.left - sRect.left + rRect.width * 0.5;
+const ry = rRect.top - sRect.top + rRect.height * 0.55;
+const sx = attackerIdx === 0 ? lx : rx;
+const sy = attackerIdx === 0 ? ly : ry;
+const tx = defenderIdx === 0 ? lx : rx;
+const ty = defenderIdx === 0 ? ly : ry;
+SoundFX.playSkill(skillName, isCrit);
+VFXEngine.spawnEffect(sx, sy, tx, ty, skillName, isCrit);
+}
+
+function playArenaSelfVfx(sideIdx, kind) {
+VFXEngine.resize();
+const stage = document.getElementById('battle-stage');
+const el = sideIdx === 0 ? document.getElementById('ally-box') : document.getElementById('enemy-unit-0');
+if (!stage || !el) return;
+const sRect = stage.getBoundingClientRect();
+const eRect = el.getBoundingClientRect();
+const x = eRect.left - sRect.left + eRect.width * 0.5;
+const y = eRect.top - sRect.top + eRect.height * 0.58;
+if (kind === 'shield') VFXEngine.spawnShield(x, y);
+else if (kind === 'dodge') VFXEngine.spawnDodge(x, y);
+else if (kind === 'repair') VFXEngine.spawnRepair(x, y);
+else VFXEngine.spawnHeal(x, y);
+}
+
+function finishArenaSideAction(sideIdx) {
+const f = arena.fighters[sideIdx];
+if (!f || arena.ended) return;
+if (f.buffs.atkUpTurns > 0) { f.buffs.atkUpTurns--; if (f.buffs.atkUpTurns <= 0) f.buffs.atkUpPct = 0; }
+if (f.buffs.shieldTurns > 0) { f.buffs.shieldTurns--; if (f.buffs.shieldTurns <= 0) f.buffs.shieldPct = 0; }
+if (f.buffs.dodgeUpTurns > 0) { f.buffs.dodgeUpTurns--; if (f.buffs.dodgeUpTurns <= 0) f.buffs.dodgeUpPct = 0; }
+if (f.buffs.atkFlatTurns > 0) { f.buffs.atkFlatTurns--; if (f.buffs.atkFlatTurns <= 0) f.buffs.atkFlatBonus = 0; }
+if (f.buffs.staFlatTurns > 0) { f.buffs.staFlatTurns--; if (f.buffs.staFlatTurns <= 0) f.buffs.staFlatBonus = 0; }
+if (f.buffs.armorBreakTurns > 0) f.buffs.armorBreakTurns--;
+
+f.busy = false;
+f.phase = 'math';
+f.quiz = generateArenaQuestionObj(f.quizDiff);
+renderArenaStage();
+renderArenaMath(sideIdx);
+updateArenaControls(sideIdx);
+}
+
+async function executeArenaSideRest(sideIdx) {
+const cur = arena.fighters[sideIdx];
+cur.busy = true;
+updateArenaControls(sideIdx);
+
+const st = cur.effStats;
+const baseHeal = Math.max(1, Math.round(cur.maxHp * 0.2));
+let extraSelfHeal = 0;
+if (cur.hero === '黑寡婦') extraSelfHeal = Math.max(1, Math.round(st.int * 1.5));
+else if (cur.hero === '鷹眼') extraSelfHeal = Math.max(1, Math.round(st.int * 0.6));
+const heal = baseHeal + extraSelfHeal;
+cur.hp = Math.min(cur.maxHp, cur.hp + heal);
+cur.jp = Math.min(10, cur.jp + 1);
+
+if (cur.hero === '美國隊長') cur.buffs.shieldHp = Math.max(cur.buffs.shieldHp || 0, Math.max(1, Math.round(st.int * 1.2)));
+else if (cur.hero === '蜘蛛俠') cur.buffs.guaranteedDodgeHits = (cur.buffs.guaranteedDodgeHits || 0) + 1;
+else if (cur.hero === '鋼鐵人') cur.buffs.repairQuestions = 2;
+else if (cur.hero === '雷神索爾') { cur.buffs.atkFlatTurns = Math.max(cur.buffs.atkFlatTurns || 0, 2); cur.buffs.atkFlatBonus = Math.max(cur.buffs.atkFlatBonus || 0, 5); }
+else if (cur.hero === '浩克') cur.buffs.doctorTurns = (cur.buffs.doctorTurns || 0) + 1;
+
+renderArenaStage();
+SoundFX.playHeal();
+playArenaSelfVfx(sideIdx, 'heal');
+document.getElementById(`arena-log-${sideIdx}`).innerText = `💚 治療回復 +${heal} HP（+1 JP）並發動專屬效果！`;
+await sleep(450);
+finishArenaSideAction(sideIdx);
+}
+
+async function executeArenaSideAttack(atkSide, actionType, skillNum) {
+const defSide = 1 - atkSide;
+const attacker = arena.fighters[atkSide];
+const defender = arena.fighters[defSide];
+attacker.busy = true;
+updateArenaControls(atkSide);
+
+let skillName = '攻擊';
+let dmgMult = 1.0;
+let skillFx = null;
+if (actionType === 'skill' && skillNum) {
+const sk = HERO_DATA[attacker.hero].skills[skillNum - 1];
+const lv = Math.max(1, Number(attacker.upgrades.skills[skillNum]) || 1);
+const cost = getSkillCost(sk, skillNum - 1);
+if (attacker.jp < cost) { attacker.busy = false; updateArenaControls(atkSide); return; }
+attacker.jp -= cost;
+skillName = sk.n;
+dmgMult = SKILL_BASE_MULT[skillNum - 1] + lv * 0.2;
+skillFx = resolveSkillFx(sk, lv);
+}
+
+const st = attacker.effStats, dst = defender.effStats;
+const mods = attacker.mods, dmods = defender.mods;
+const atkLog = document.getElementById(`arena-log-${atkSide}`);
+const defLog = document.getElementById(`arena-log-${defSide}`);
+
+let evaded = false;
+if (defender.buffs.guaranteedDodgeHits > 0) {
+defender.buffs.guaranteedDodgeHits--;
+evaded = true; SoundFX.playDodge();
+atkLog.innerText = `🕷️ 對手必定迴避了【${skillName}】！`;
+defLog.innerText = `🕷️ 必定迴避成功！`;
+} else if (defender.buffs.blockHits > 0) {
+defender.buffs.blockHits--;
+evaded = true; SoundFX.playShield();
+atkLog.innerText = `🛡️ 對手格擋了【${skillName}】！`;
+defLog.innerText = `🛡️ 完美格擋成功！`;
+} else {
+const buffDodge = defender.buffs.dodgeUpTurns > 0 ? defender.buffs.dodgeUpPct : 0;
+const dodgeRate = Math.min(80, Math.max(0, (dst.agi - st.agi) * 0.4) + dmods.dodge + dmods.stealth + buffDodge);
+if (Math.random() * 100 < dodgeRate) {
+evaded = true; SoundFX.playDodge();
+atkLog.innerText = `🍃 【${skillName}】被對手閃避！`;
+defLog.innerText = `🍃 閃避了對手的攻擊！`;
+} else if (dmods.castle > 0 && Math.random() * 100 < dmods.castle) {
+evaded = true; SoundFX.playShield();
+atkLog.innerText = `🏰 對手城堡免疫了傷害！`;
+}
+}
+
+playArenaVfxBetween(atkSide, defSide, skillName, false);
+await sleep(320);
+
+if (!evaded) {
+const atkBuffMult = attacker.buffs.atkUpTurns > 0 ? (1 + attacker.buffs.atkUpPct / 100) : 1;
+const flatAtk = attacker.buffs.atkFlatTurns > 0 ? (attacker.buffs.atkFlatBonus || 5) : 0;
+const effAtk = st.atk + flatAtk;
+const baseAtk = (actionType === 'skill' ? (effAtk + st.int * 0.4) : effAtk) * atkBuffMult;
+
+const flatDefSta = defender.buffs.staFlatTurns > 0 ? (defender.buffs.staFlatBonus || 5) : 0;
+let defSta = dst.sta + flatDefSta;
+if (skillFx && skillFx.ignoreDefPct > 0) defSta *= (1 - skillFx.ignoreDefPct / 100);
+
+const extraDmg =
+((skillFx && skillFx.staDmgRatio) ? Math.round(st.sta * skillFx.staDmgRatio) : 0) +
+((skillFx && skillFx.agiDmgRatio) ? Math.round(st.agi * skillFx.agiDmgRatio) : 0) +
+((skillFx && skillFx.intDmgRatio) ? Math.round(st.int * skillFx.intDmgRatio) : 0) +
+((skillFx && skillFx.atkDmgRatio) ? Math.round(st.atk * skillFx.atkDmgRatio) : 0) +
+((skillFx && skillFx.lukDmgRatio) ? Math.round(st.luk * skillFx.lukDmgRatio) : 0) +
+((skillFx && skillFx.maxHpDmgRatio) ? Math.round(attacker.maxHp * skillFx.maxHpDmgRatio) : 0);
+
+let dmg = Math.max(1, Math.round(baseAtk * 2 * dmgMult - defSta) + extraDmg - dmods.tough);
+if (skillFx && skillFx.bonusDmgPct > 0) dmg = Math.round(dmg * (1 + skillFx.bonusDmgPct / 100));
+if (skillFx && skillFx.missingHpBonusMaxPct > 0) {
+const missRatio = Math.max(0, (attacker.maxHp - attacker.hp) / Math.max(1, attacker.maxHp));
+dmg = Math.round(dmg * (1 + (missRatio * skillFx.missingHpBonusMaxPct) / 100));
+}
+if (defender.buffs.armorBreakTurns > 0) dmg += 5;
+if (attacker.buffs.weakenTurns > 0) { dmg = Math.max(1, dmg - 5); attacker.buffs.weakenTurns--; }
+if (defender.buffs.shieldTurns > 0) dmg = Math.max(1, Math.round(dmg * (1 - defender.buffs.shieldPct / 100)));
+
+const critRate = Math.min(85, st.luk * 0.5 + mods.crit + ((skillFx && skillFx.critBonus) || 0));
+const isCrit = (skillFx && skillFx.guaranteedCrit) || (Math.random() * 100 < critRate);
+if (isCrit) dmg = Math.round(dmg * ((skillFx && skillFx.critDmgMult) ? skillFx.critDmgMult : 1.5));
+
+// 競技場保底機制：每次攻擊最多只能造成對方最大血量 25% 的傷害
+const dmgCap = Math.max(1, Math.floor(defender.maxHp * 0.25));
+if (dmg > dmgCap) dmg = dmgCap;
+
+if (defender.buffs.shieldHp > 0) {
+const absorbed = Math.min(defender.buffs.shieldHp, dmg);
+defender.buffs.shieldHp -= absorbed;
+dmg -= absorbed;
+}
+
+defender.hp = Math.max(0, defender.hp - dmg);
+const defEl = defSide === 0 ? document.getElementById('ally-box') : document.getElementById('enemy-unit-0');
+if (defEl && dmg > 0) {
+defEl.classList.add('shake-anim');
+setTimeout(() => defEl.classList.remove('shake-anim'), 380);
+}
+atkLog.innerText = `⚔️ 【${skillName}】造成 ${dmg} 傷害${isCrit ? ' 💥暴擊!' : ''}！`;
+defLog.innerText = `💥 受到【${skillName}】${dmg} 點傷害！`;
+
+let selfHealTotal = 0;
+if (skillFx && skillFx.healMaxHpPct > 0) selfHealTotal += Math.max(1, Math.round(attacker.maxHp * skillFx.healMaxHpPct / 100));
+if (skillFx && skillFx.lifestealPct > 0 && dmg > 0) selfHealTotal += Math.max(1, Math.round(dmg * skillFx.lifestealPct / 100));
+if (mods.vampire > 0 && dmg > 0) selfHealTotal += Math.max(1, Math.round(dmg * mods.vampire / 100));
+if (attacker.buffs.doctorTurns > 0 && dmg > 0) { attacker.buffs.doctorTurns--; selfHealTotal += dmg; }
+if (selfHealTotal > 0) {
+attacker.hp = Math.min(attacker.maxHp, attacker.hp + selfHealTotal);
+SoundFX.playHeal();
+playArenaSelfVfx(atkSide, 'heal');
+}
+if (skillFx) {
+if (skillFx.shieldTurns > 0) { attacker.buffs.shieldTurns = Math.max(attacker.buffs.shieldTurns, skillFx.shieldTurns); attacker.buffs.shieldPct = Math.max(attacker.buffs.shieldPct, skillFx.shieldPct); }
+if (skillFx.atkUpTurns > 0) { attacker.buffs.atkUpTurns = Math.max(attacker.buffs.atkUpTurns, skillFx.atkUpTurns); attacker.buffs.atkUpPct = Math.max(attacker.buffs.atkUpPct, skillFx.atkUpPct); }
+if (skillFx.atkFlatTurns > 0) { attacker.buffs.atkFlatTurns = Math.max(attacker.buffs.atkFlatTurns, skillFx.atkFlatTurns); attacker.buffs.atkFlatBonus = Math.max(attacker.buffs.atkFlatBonus, skillFx.atkFlatBonus || 5); }
+if (skillFx.staFlatTurns > 0) { attacker.buffs.staFlatTurns = Math.max(attacker.buffs.staFlatTurns, skillFx.staFlatTurns); attacker.buffs.staFlatBonus = Math.max(attacker.buffs.staFlatBonus, skillFx.staFlatBonus || 5); }
+if (skillFx.blockHits > 0) attacker.buffs.blockHits = Math.max(attacker.buffs.blockHits, skillFx.blockHits);
+if (skillFx.dodgeUpTurns > 0) { attacker.buffs.dodgeUpTurns = Math.max(attacker.buffs.dodgeUpTurns, skillFx.dodgeUpTurns); attacker.buffs.dodgeUpPct = Math.max(attacker.buffs.dodgeUpPct, skillFx.dodgeUpPct); }
+if (skillFx.guaranteeCounter > 0) attacker.buffs.guaranteeCounter = Math.max(attacker.buffs.guaranteeCounter, skillFx.guaranteeCounter);
+if (skillFx.refundJp > 0 && Math.random() * 100 < (skillFx.refundJpChance !== undefined ? skillFx.refundJpChance : 100)) attacker.jp = Math.min(10, attacker.jp + skillFx.refundJp);
+if (skillFx.refundJpOnCrit > 0 && isCrit) attacker.jp = Math.min(10, attacker.jp + skillFx.refundJpOnCrit);
+if (skillFx.armorBreakTurns > 0) defender.buffs.armorBreakTurns = Math.max(defender.buffs.armorBreakTurns, skillFx.armorBreakTurns);
+if (skillFx.stunChance > 0 && Math.random() * 100 < skillFx.stunChance) {
+defender.buffs.stunUntil = Date.now() + 3000;
+const mask = document.getElementById(`arena-stun-${defSide}`);
+mask.classList.add('show');
+setTimeout(() => { if (Date.now() >= defender.buffs.stunUntil) mask.classList.remove('show'); }, 3050);
+} else if (skillFx.weakenEnemy > 0) {
+defender.buffs.weakenTurns = Math.max(defender.buffs.weakenTurns, 1);
+}
+}
+}
+
+if (defender.hp > 0) {
+const useSense = defender.buffs.guaranteeCounter > 0;
+if (useSense || (dmods.counter > 0 && Math.random() * 100 < dmods.counter)) {
+if (useSense) defender.buffs.guaranteeCounter--;
+const cDmg = Math.min(Math.max(1, Math.floor(attacker.maxHp * 0.25)), Math.max(1, Math.round(dst.atk * (useSense ? 0.8 : 0.6))));
+attacker.hp = Math.max(0, attacker.hp - cDmg);
+defLog.innerText = `↩️ 反擊造成 ${cDmg} 點傷害！`;
+}
+}
+
+renderArenaStage();
+
+if (!arena.ended && (defender.hp <= 0 || attacker.hp <= 0)) {
+arena.ended = true;
+const winner = defender.hp <= 0 ? attacker : defender;
+const winSide = defender.hp <= 0 ? (atkSide === 0 ? '🔵 藍方' : '🔴 紅方') : (defSide === 0 ? '🔵 藍方' : '🔴 紅方');
+SoundFX.playLevelUp();
+updateArenaControls(0);
+updateArenaControls(1);
+showModal('🏆 競技場勝利！', `${winSide}【${winner.className}(${winner.classNo}) ${winner.name}・${winner.hero}】獲勝！\n\n是否使用同一組英雄再戰一場？`, {
+showCancel: true,
+onClose: ok => {
+if (ok) startArenaMatch();
+else openArenaMode();
+}
+});
+return;
+}
+
+await sleep(300);
+finishArenaSideAction(atkSide);
+}
+
+function exitArenaBattle() {
+arena.active = false;
+arena.started = false;
+arena.ended = false;
+student = arena.savedStudent;
+battle.busy = false;
+battle.enemies = [];
+clearSelfHealAim();
+hideSkillMenus();
+VFXEngine.clear();
+document.body.classList.remove('arena-fullscreen');
+document.getElementById('screen-battle').classList.remove('arena-mode');
+document.getElementById('arena-setup-overlay').classList.remove('show');
+resizeViewport();
+showScreen('screen-login');
+}
+
+// 競技場真・多點觸控委派（支援互動白板／平板左右兩邊同時多指點擊，不互相阻擋）
+(function bindArenaMultiTouch() {
+const deck = document.getElementById('arena-dual-deck');
+if (!deck) return;
+
+function dispatchArenaTarget(el) {
+if (!el || el.disabled) return;
+const side = Number(el.dataset.side);
+const act = el.dataset.act;
+if (isNaN(side) || !act) return;
+if (act === 'digit') arenaPressDigit(side, el.dataset.val);
+else if (act === 'clear') arenaClearSlot(side);
+else if (act === 'submit') arenaSubmitMath(side);
+else if (act === 'action') arenaChooseAction(side, el.dataset.val);
+else if (act === 'subskill') arenaUseSkill(side, Number(el.dataset.val));
+else if (act === 'focus') arenaFocusSlot(side, Number(el.dataset.row), Number(el.dataset.term), el.dataset.field);
+else if (act === 'addterm') arenaAddTerm(side, Number(el.dataset.row));
+else if (act === 'rmterm') arenaRemoveSecondTerm(side, Number(el.dataset.row));
+}
+
+if (window.PointerEvent) {
+deck.addEventListener('pointerdown', e => {
+const target = e.target.closest('[data-act]');
+if (!target) return;
+e.preventDefault();
+dispatchArenaTarget(target);
+}, { passive: false });
+} else {
+deck.addEventListener('touchstart', e => {
+let handled = false;
+for (let i = 0; i < e.changedTouches.length; i++) {
+const t = e.changedTouches[i];
+const el = document.elementFromPoint(t.clientX, t.clientY);
+const target = el ? el.closest('[data-act]') : null;
+if (target) {
+handled = true;
+dispatchArenaTarget(target);
+}
+}
+if (handled) e.preventDefault();
+}, { passive: false });
+deck.addEventListener('mousedown', e => {
+const target = e.target.closest('[data-act]');
+if (!target) return;
+e.preventDefault();
+dispatchArenaTarget(target);
+});
+}
+})();
 
 // 初始化
 resizeViewport();
