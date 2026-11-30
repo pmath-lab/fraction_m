@@ -16,6 +16,7 @@ scrollbar-width: none;
 -ms-overflow-style: none;
 }
 *::-webkit-scrollbar { display: none; }
+html { width: 100%; height: 100%; overflow: hidden; }
 body {
 background-color: #181c24;
 background-image: radial-gradient(#283040 1px, transparent 1px);
@@ -604,28 +605,45 @@ text-align: center; font-size: 12px; color: #94a3b8; gap: 4px; min-height: 165px
 filter: drop-shadow(0 0 14px rgba(250, 204, 21, 0.95));
 }
 #screen-battle.arena-mode .enemy-unit .unit-avatar img { transform: scaleX(-1); }
+body.arena-fullscreen {
+height: 100% !important; width: 100% !important; overflow: hidden !important;
+}
+body.arena-fullscreen #viewport-scaler {
+position: fixed !important; inset: 0 !important;
+width: 100% !important; height: 100% !important;
+}
 body.arena-fullscreen #app {
-width: 100vw; height: 100dvh; max-width: none; max-height: none;
+width: 100% !important; height: 100% !important; max-width: none; max-height: none;
 border-radius: 0; border: none; transform: none !important;
 }
 body.arena-fullscreen #screen-battle.arena-mode {
-background: #0f172a;
+background: #0f172a; width: 100%; height: 100%; max-height: 100%; overflow: hidden;
+display: flex; flex-direction: column; padding: 4px 8px 6px !important;
+}
+body.arena-fullscreen #screen-battle.arena-mode .top-bar {
+padding: 3px 8px; margin-bottom: 4px; flex-shrink: 0;
 }
 body.arena-fullscreen #screen-battle.arena-mode .battle-stage {
-flex: 1; min-height: 48%; height: auto;
+flex: 0 0 26%; min-height: 120px; max-height: 27%; height: auto; margin-bottom: 4px;
 }
 body.arena-fullscreen #screen-battle.arena-mode .ally-box {
-width: 30%; max-width: 380px; left: 8%; bottom: 8%;
+flex-direction: row; align-items: flex-end; justify-content: flex-start; gap: clamp(8px, 1.2vw, 16px);
+width: auto; max-width: 46%; left: 10px; bottom: 6px;
+}
+body.arena-fullscreen #screen-battle.arena-mode .enemy-container {
+width: auto; max-width: 46%; right: 10px; bottom: 6px;
+}
+body.arena-fullscreen #screen-battle.arena-mode .enemy-unit {
+flex-direction: row-reverse; align-items: flex-end; justify-content: flex-start; gap: clamp(8px, 1.2vw, 16px);
+margin-left: 0 !important;
 }
 body.arena-fullscreen #screen-battle.arena-mode .ally-box .unit-avatar,
 body.arena-fullscreen #screen-battle.arena-mode .enemy-unit .unit-avatar {
-width: clamp(140px, 31vh, 330px); height: clamp(140px, 31vh, 330px);
-}
-body.arena-fullscreen #screen-battle.arena-mode .enemy-container {
-width: 30%; max-width: 380px; right: 8%; bottom: 8%;
+width: clamp(82px, 19vh, 175px); height: clamp(82px, 19vh, 175px); flex-shrink: 0;
 }
 body.arena-fullscreen #screen-battle.arena-mode .hp-wrap {
-width: clamp(180px, 22vw, 320px) !important;
+width: clamp(140px, 16vw, 235px) !important; flex-shrink: 0;
+background: rgba(15, 23, 42, 0.88); border: 1.5px solid #475569; border-radius: 8px; padding: 4px 7px;
 }
 body.arena-fullscreen #screen-battle.arena-mode .hp-label {
 font-size: clamp(12px, 1.3vw, 20px) !important;
@@ -669,17 +687,20 @@ font-size: clamp(16px, 1.7vw, 28px); padding: clamp(10px, 1.5vh, 18px) 16px;
 }
 #arena-dual-deck {
 display: none; grid-template-columns: 1fr 1fr; gap: 10px;
-padding: 8px 10px 10px; background: #0b1120; flex: 0 0 47%; min-height: 290px;
-touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
+padding: 4px 2px 10px; background: #0b1120; flex: 1 1 0; min-height: 0; height: 0; overflow: hidden;
+user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
 }
-#arena-dual-deck * {
+#arena-dual-deck .key-btn,
+#arena-dual-deck .arena-act-btn,
+#arena-dual-deck .arena-sub-btn {
 touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
 }
 #screen-battle.arena-mode #arena-dual-deck { display: grid; }
 #screen-battle.arena-mode .action-main-row,
 #screen-battle.arena-mode .skill-sub-row,
-#screen-battle.arena-mode .battle-log-box,
-#screen-battle.arena-mode .math-panel,
+#screen-battle.arena-mode .battle-log,
+#screen-battle.arena-mode .bottom-quiz-area,
+#screen-battle.arena-mode #raid-player-bars,
 #screen-battle.arena-mode #scratchpad-layer { display: none !important; }
 .arena-ctrl-side {
 display: flex; flex-direction: column; gap: 6px;
@@ -716,12 +737,22 @@ border-radius: 5px; padding: clamp(3px, 0.5vh, 7px) 8px; font-size: clamp(12px, 
 white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
 }
 .arena-ctrl-side.p1 .arena-log-line { border-left-color: #0284c7; }
-.arena-math-area { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: clamp(6px, 0.8vw, 12px); flex: 1; min-height: 0; }
+.arena-math-area { display: grid; grid-template-columns: 1.05fr 0.95fr; grid-template-rows: 1fr; gap: clamp(6px, 0.8vw, 12px); flex: 1 1 0; min-height: 0; height: 0; overflow: hidden; }
 .arena-math-box {
 background: #5b4d7c; border: 2px solid #a78bfa; border-radius: 10px;
-padding: clamp(6px, 1vh, 14px) clamp(8px, 1vw, 16px); overflow-y: auto;
-display: flex; flex-direction: column; justify-content: center;
+padding: clamp(6px, 1vh, 14px) clamp(8px, 1vw, 16px);
+height: 100%; min-height: 0; max-height: 100%;
+overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain;
+touch-action: pan-y !important; cursor: grab;
+display: flex; flex-direction: column; justify-content: flex-start;
 font-size: clamp(20px, 2.4vw, 38px); color: #fff;
+}
+.arena-math-box:active { cursor: grabbing; }
+.arena-math-box * { touch-action: pan-y !important; }
+#math-display, .math-display {
+min-height: 0; max-height: 100%; overflow-y: auto !important;
+-webkit-overflow-scrolling: touch; overscroll-behavior: contain;
+touch-action: pan-y !important; justify-content: flex-start !important; cursor: grab;
 }
 .arena-math-box .math-row { gap: clamp(6px, 0.8vw, 14px); margin: clamp(3px, 0.6vh, 8px) 0; }
 .arena-math-box .frac-box { font-size: 0.92em; }
@@ -737,10 +768,14 @@ min-width: clamp(34px, 3.4vw, 58px); height: clamp(36px, 4.6vh, 62px);
 width: clamp(26px, 2.4vw, 40px); height: clamp(26px, 2.4vw, 40px);
 font-size: clamp(16px, 1.8vw, 28px);
 }
-.arena-numpad { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(4px, 0.5vw, 8px); }
+.arena-numpad {
+display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(4, 1fr);
+gap: clamp(4px, 0.5vw, 8px); height: 100%; min-height: 0;
+}
 .arena-numpad .key-btn {
-font-size: clamp(18px, 2.2vw, 34px); padding: clamp(5px, 0.8vh, 12px) 0;
-min-height: clamp(36px, 5.2vh, 68px); border-radius: 9px;
+font-size: clamp(16px, 2vw, 32px); padding: 2px 0;
+min-height: 0; height: 100%; border-radius: 9px;
+display: flex; align-items: center; justify-content: center;
 }
 .arena-stun-mask {
 position: absolute; inset: 0; background: rgba(15, 23, 42, 0.82); z-index: 20;
@@ -796,6 +831,39 @@ background: rgba(15, 23, 42, 0.68); text-align: center; padding: 12px; gap: 6px;
 from { opacity: 0.78; transform: scale(0.98); }
 to { opacity: 1; transform: scale(1.03); }
 }
+
+#arena-timer-badge {
+display: none; position: absolute; top: 8px; left: 50%; transform: translateX(-50%); z-index: 30;
+background: rgba(15, 23, 42, 0.92); border: 2px solid #fde047; border-radius: 999px;
+padding: 3px 16px; color: #fde047; font-size: clamp(16px, 1.8vw, 28px); font-weight: 900;
+letter-spacing: 1px; box-shadow: 0 4px 14px rgba(0,0,0,0.6);
+}
+#screen-battle.arena-mode #arena-timer-badge.show { display: block; }
+#arena-timer-badge.urgent { border-color: #ef4444; color: #fca5a5; background: rgba(127, 29, 29, 0.94); animation: pulseWarn 0.55s infinite alternate; }
+#arena-result-modal {
+display: none; position: fixed; inset: 0; background: rgba(10, 14, 26, 0.88);
+z-index: 950; align-items: center; justify-content: center; padding: 16px;
+}
+#arena-result-modal.show { display: flex; }
+.arena-result-card {
+width: min(94vw, 760px); background: linear-gradient(180deg, #1e293b 0%, #0f172a 100%);
+border: 3px solid #fde047; border-radius: 16px; padding: 18px 20px;
+box-shadow: 0 18px 48px rgba(0, 0, 0, 0.75); color: #f8fafc;
+display: flex; flex-direction: column; gap: 12px;
+}
+.arena-result-header { text-align: center; }
+.arena-result-title { font-size: clamp(22px, 2.6vw, 34px); font-weight: 900; color: #fde047; }
+.arena-result-sub { font-size: clamp(13px, 1.3vw, 17px); color: #cbd5e1; margin-top: 4px; }
+.arena-score-table { width: 100%; border-collapse: collapse; font-size: clamp(13px, 1.3vw, 18px); }
+.arena-score-table th, .arena-score-table td {
+padding: 9px 8px; text-align: center; border-bottom: 1px solid rgba(148, 163, 184, 0.25);
+}
+.arena-score-table th { background: rgba(15, 23, 42, 0.7); color: #fde047; font-weight: 900; }
+.arena-score-table th.p1-col { color: #7dd3fc; }
+.arena-score-table th.p2-col { color: #fca5a5; }
+.arena-score-table td.metric-col { text-align: left; font-weight: 900; color: #f1f5f9; }
+.arena-score-table td.win-cell { color: #fde047; font-weight: 900; background: rgba(250, 204, 21, 0.12); border-radius: 6px; }
+.arena-result-btns { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; margin-top: 4px; }
 </style>
 </head>
 <body>
@@ -864,6 +932,31 @@ to { opacity: 1; transform: scale(1.03); }
 </div>
 </div>
 
+
+<!-- 競技場 2 分鐘結算戰報 -->
+<div id="arena-result-modal">
+<div class="arena-result-card">
+<div class="arena-result-header">
+<div class="arena-result-title" id="arena-res-title">🏆 競技場結算</div>
+<div class="arena-result-sub" id="arena-res-sub"></div>
+</div>
+<table class="arena-score-table">
+<thead>
+<tr>
+<th style="text-align:left;">評價項目</th>
+<th class="p1-col" id="arena-res-p1-hdr">🔵 藍方</th>
+<th class="p2-col" id="arena-res-p2-hdr">🔴 紅方</th>
+</tr>
+</thead>
+<tbody id="arena-res-tbody"></tbody>
+</table>
+<div class="arena-result-btns">
+<button class="primary-btn" style="margin-top:0;" onclick="closeArenaResultModal(); startArenaMatch();">⚔️ 再戰一場</button>
+<button class="primary-btn" style="margin-top:0;background:#0284c7;border-color:#7dd3fc;" onclick="closeArenaResultModal(); openArenaMode();">🔄 更換對手</button>
+<button class="primary-btn" style="margin-top:0;background:#475569;border-color:#94a3b8;" onclick="closeArenaResultModal(); exitArenaBattle();">🏠 返回首頁</button>
+</div>
+</div>
+</div>
 
 <!-- 1. 登入介面 -->
 <div id="screen-login" class="screen active">
@@ -1071,6 +1164,7 @@ to { opacity: 1; transform: scale(1.03); }
 
 <div class="battle-stage" id="battle-stage">
 <div class="stage-wave-badge" id="stage-wave-badge">🚩 任務 1</div>
+<div id="arena-timer-badge">⏱️ 02:00</div>
 <div id="raid-boss-hud">
 <div style="display:flex;justify-content:space-between;font-size:12px;font-weight:900;color:#fde047;margin-bottom:3px;">
 <span id="raid-boss-name">😈 終極薩諾斯</span>
@@ -1514,12 +1608,15 @@ resizeViewport();
 function resizeViewport() {
 const app = document.getElementById('app');
 if (!app) return;
-if (document.body.classList.contains('host-mode') || document.body.classList.contains('arena-fullscreen')) {
-app.style.transform = 'none';
-return;
-}
+const scaler = document.getElementById('viewport-scaler');
 const vw = (window.visualViewport ? window.visualViewport.width : window.innerWidth) || window.innerWidth;
 const vh = (window.visualViewport ? window.visualViewport.height : window.innerHeight) || window.innerHeight;
+if (document.body.classList.contains('host-mode') || document.body.classList.contains('arena-fullscreen')) {
+app.style.transform = 'none';
+if (scaler) { scaler.style.width = vw + 'px'; scaler.style.height = vh + 'px'; }
+return;
+}
+if (scaler) { scaler.style.width = ''; scaler.style.height = ''; }
 const scale = Math.min(vw / 430, vh / 780);
 app.style.transform = `scale(${scale})`;
 }
@@ -3344,7 +3441,8 @@ await executeEnemyTurn(false);
 }
 
 
-async function executeEnemyTurn(isWrongAnswer) {
+async function executeEnemyTurn(isWrongAnswer, keepCurrentQuestion = false) {
+const prevPhase = battle.phase;
 battle.busy = true;
 const st = getEffectiveStats().total;
 const mods = getPlayerModifiers();
@@ -3593,7 +3691,16 @@ return;
 
 
 battle.busy = false;
-if (!isWrongAnswer) {
+if (battle.isRaid && battle.isResting) {
+battle.phase = 'math';
+updateActionButtons();
+return;
+}
+if (keepCurrentQuestion) {
+// 預告攻擊命中時保留學生正在作答的題目與階段，絕不跳題
+battle.phase = prevPhase;
+updateActionButtons();
+} else if (!isWrongAnswer) {
 battle.phase = 'math';
 updateActionButtons();
 generateMathQuestion();
@@ -3865,6 +3972,7 @@ rowsHtml += `<div class="math-row"><span>=</span>${termsHtml}${addBtn}</div>`;
 
 
 el.innerHTML = promptHtml + rowsHtml;
+el.scrollTop = el.scrollHeight;
 }
 
 
@@ -6199,8 +6307,7 @@ updateBattleBars();
 updateActionButtons();
 updateRestingBanner();
 showPassiveTag('💤 進入休整狀態（答對4題復活）');
-setBattleLog('💤 英雄進入休整狀態！不會再被攻擊，答對 4 條簡易題目即可滿血復活！');
-generateSimpleMathQuestion();
+setBattleLog('💤 英雄進入休整狀態！請先完成眼前題目（不會跳題），休整期間答對 4 題即滿血復活！');
 sendToGAS({ action: 'updateRaidRestState', pin: battle.raidPin, rowIndex: student.rowIndex, isResting: true, curHp: 0, maxHp: battle.allyMaxHp });
 }
 
@@ -6246,11 +6353,17 @@ teleOv.classList.remove('show');
 
 async function executeRaidBossTelegraphStrike(atkObj) {
 if (!battle.isRaid || battle.isResting || battle.allyHp <= 0) return;
+let waitGuard = 0;
+while (battle.busy && waitGuard < 25) {
+await sleep(150);
+waitGuard++;
+}
+if (!battle.isRaid || battle.isResting || battle.allyHp <= 0) return;
 const teleOv = document.getElementById('raid-telegraph-overlay');
 if (teleOv) teleOv.classList.remove('show');
-const label = atkObj.type === 'all' ? 'BOSS 全體大招' : 'BOSS 預告攻擊';
+const label = atkObj.type === 'all' ? 'BOSS 全體攻擊' : 'BOSS 普通攻擊';
 showPassiveTag(`💥 ${label} 命中！`);
-await executeEnemyTurn(false);
+await executeEnemyTurn(false, true);
 }
 
 async function pollClientRaid() {
@@ -6290,6 +6403,8 @@ let arena = {
 active: false,
 started: false,
 ended: false,
+timeLeft: 120,
+timer: null,
 fighters: [null, null],
 savedStudent: null
 };
@@ -6332,9 +6447,13 @@ return { q, rows: [createBlankRow(1)], activeRow: 0, activeTerm: 0, activeField:
 }
 
 function openArenaMode() {
+clearInterval(arena.timer);
+arena.timer = null;
+closeArenaResultModal();
 arena.active = true;
 arena.started = false;
 arena.ended = false;
+updateArenaTimerUI();
 arena.fighters = [null, null];
 arena.savedStudent = student;
 
@@ -6413,10 +6532,103 @@ prevEl.innerHTML = `
 document.getElementById('arena-start-btn').disabled = !(arena.fighters[0] && arena.fighters[1]);
 }
 
+function updateArenaTimerUI() {
+const badge = document.getElementById('arena-timer-badge');
+if (!badge) return;
+const sec = Math.max(0, arena.timeLeft || 0);
+const mm = String(Math.floor(sec / 60)).padStart(2, '0');
+const ss = String(sec % 60).padStart(2, '0');
+badge.innerText = `⏱️ ${mm}:${ss}`;
+badge.classList.toggle('show', arena.active && arena.started);
+badge.classList.toggle('urgent', sec <= 15 && sec > 0);
+}
+
+function closeArenaResultModal() {
+const m = document.getElementById('arena-result-modal');
+if (m) m.classList.remove('show');
+}
+
+function showArenaResultModal(reason) {
+clearInterval(arena.timer);
+arena.timer = null;
+arena.ended = true;
+updateArenaControls(0);
+updateArenaControls(1);
+updateArenaTimerUI();
+
+const p1 = arena.fighters[0];
+const p2 = arena.fighters[1];
+if (!p1 || !p2) return;
+const s1 = p1.metrics || { attempts: 0, correct: 0, totalMs: 0, totalDmg: 0, totalHeal: 0 };
+const s2 = p2.metrics || { attempts: 0, correct: 0, totalMs: 0, totalDmg: 0, totalHeal: 0 };
+
+const hpPct1 = p1.hp / Math.max(1, p1.maxHp);
+const hpPct2 = p2.hp / Math.max(1, p2.maxHp);
+let titleText = '🤝 勢均力敵・平手！';
+if (hpPct1 > hpPct2) titleText = `🏆 🔵 藍方【${p1.name}・${p1.hero}】獲勝！`;
+else if (hpPct2 > hpPct1) titleText = `🏆 🔴 紅方【${p2.name}・${p2.hero}】獲勝！`;
+else if (s1.totalDmg > s2.totalDmg) titleText = `🏆 🔵 藍方【${p1.name}・${p1.hero}】傷害優勢獲勝！`;
+else if (s2.totalDmg > s1.totalDmg) titleText = `🏆 🔴 紅方【${p2.name}・${p2.hero}】傷害優勢獲勝！`;
+
+const acc1 = s1.attempts > 0 ? Math.round((s1.correct / s1.attempts) * 100) : 0;
+const acc2 = s2.attempts > 0 ? Math.round((s2.correct / s2.attempts) * 100) : 0;
+const spd1 = s1.correct > 0 ? (s1.totalMs / s1.correct / 1000) : null;
+const spd2 = s2.correct > 0 ? (s2.totalMs / s2.correct / 1000) : null;
+
+const rows = [
+{
+label: '🎯 精準（答題正確率）',
+v1: s1.attempts > 0 ? `${acc1}% (${s1.correct}/${s1.attempts})` : '0%',
+v2: s2.attempts > 0 ? `${acc2}% (${s2.correct}/${s2.attempts})` : '0%',
+w1: acc1 > acc2 && s1.attempts > 0,
+w2: acc2 > acc1 && s2.attempts > 0
+},
+{
+label: '⚡ 神速（答題速度）',
+v1: spd1 !== null ? `${spd1.toFixed(1)}秒/題 (${s1.correct}題)` : '—',
+v2: spd2 !== null ? `${spd2.toFixed(1)}秒/題 (${s2.correct}題)` : '—',
+w1: spd1 !== null && (spd2 === null || spd1 < spd2),
+w2: spd2 !== null && (spd1 === null || spd2 < spd1)
+},
+{
+label: '⚔️ 攻擊手（造成傷害）',
+v1: `${s1.totalDmg}`,
+v2: `${s2.totalDmg}`,
+w1: s1.totalDmg > s2.totalDmg,
+w2: s2.totalDmg > s1.totalDmg
+},
+{
+label: '💚 治療者（治療數值）',
+v1: `${s1.totalHeal}`,
+v2: `${s2.totalHeal}`,
+w1: s1.totalHeal > s2.totalHeal,
+w2: s2.totalHeal > s1.totalHeal
+}
+];
+
+document.getElementById('arena-res-title').innerText = titleText;
+document.getElementById('arena-res-sub').innerText = `${reason === 'timeout' ? '⏱️ 2 分鐘限時結束！' : '💥 擊倒對手！'}｜藍方剩餘 HP ${p1.hp}/${p1.maxHp}　VS　紅方剩餘 HP ${p2.hp}/${p2.maxHp}`;
+document.getElementById('arena-res-p1-hdr').innerText = `🔵 ${p1.name} (${p1.hero})`;
+document.getElementById('arena-res-p2-hdr').innerText = `🔴 ${p2.name} (${p2.hero})`;
+document.getElementById('arena-res-tbody').innerHTML = rows.map(r => `
+<tr>
+<td class="metric-col">${r.label}</td>
+<td class="${r.w1 ? 'win-cell' : ''}">${r.w1 ? '👑 ' : ''}${r.v1}</td>
+<td class="${r.w2 ? 'win-cell' : ''}">${r.w2 ? '👑 ' : ''}${r.v2}</td>
+</tr>`).join('');
+
+SoundFX.playLevelUp();
+document.getElementById('arena-result-modal').classList.add('show');
+}
+
 function startArenaMatch() {
 if (!arena.fighters[0] || !arena.fighters[1]) return;
+clearInterval(arena.timer);
+closeArenaResultModal();
 arena.started = true;
 arena.ended = false;
+arena.timeLeft = 120;
+const now = Date.now();
 arena.fighters.forEach((f, idx) => {
 f.hp = f.maxHp;
 f.jp = 0;
@@ -6425,9 +6637,12 @@ f.busy = false;
 f.buffs = makeFreshBuffs();
 f.quizDiff = { tier: 'small', smallDoneCount: 0 };
 f.quiz = generateArenaQuestionObj(f.quizDiff);
+f.qStartAt = Date.now();
+f.qStartAt = now;
+f.metrics = { attempts: 0, correct: 0, totalMs: 0, totalDmg: 0, totalHeal: 0 };
 document.getElementById(`arena-stun-${idx}`).classList.remove('show');
 document.getElementById(`arena-sub-${idx}`).classList.remove('show');
-document.getElementById(`arena-log-${idx}`).innerText = '🔥 開始計數！答對立即獲得出招權！';
+document.getElementById(`arena-log-${idx}`).innerText = '🔥 限時 2 分鐘！答對立即獲得出招權！';
 });
 
 document.getElementById('arena-setup-overlay').classList.remove('show');
@@ -6436,6 +6651,20 @@ renderArenaMath(0);
 renderArenaMath(1);
 updateArenaControls(0);
 updateArenaControls(1);
+updateArenaTimerUI();
+
+arena.timer = setInterval(() => {
+if (!arena.active || !arena.started || arena.ended) {
+clearInterval(arena.timer);
+arena.timer = null;
+return;
+}
+arena.timeLeft = Math.max(0, arena.timeLeft - 1);
+updateArenaTimerUI();
+if (arena.timeLeft <= 0) {
+showArenaResultModal('timeout');
+}
+}, 1000);
 }
 
 function formatArenaTags(buffs) {
@@ -6614,7 +6843,9 @@ if (!f || f.buffs.repairQuestions <= 0) return;
 if (!isFinal && f.quiz.awardedSteps.has('repair_step')) return;
 if (!isFinal) f.quiz.awardedSteps.add('repair_step');
 const amt = Math.max(1, Math.round(f.maxHp * 0.1));
+const prevH = f.hp;
 f.hp = Math.min(f.maxHp, f.hp + amt);
+if (f.metrics) f.metrics.totalHeal += Math.max(0, f.hp - prevH) || amt;
 if (isFinal) f.buffs.repairQuestions = Math.max(0, f.buffs.repairQuestions - 1);
 SoundFX.playRepair();
 playArenaSelfVfx(sideIdx, 'repair');
@@ -6648,6 +6879,7 @@ const g = gcd(prodN, prodD);
 const simpN = prodN / g, simpD = prodD / g;
 
 if (simpN !== qz.q.ansN || simpD !== qz.q.ansD) {
+if (f.metrics) f.metrics.attempts++;
 logEl.innerText = '❌ 計算有誤！請檢查並重新輸入！';
 const box = document.getElementById(`arena-math-${sideIdx}`);
 box.classList.add('shake-anim');
@@ -6695,7 +6927,12 @@ logEl.innerText = needMsg;
 return;
 }
 
-// 答對最終答案！立即進入該側出招階段
+// 答對最終答案！紀錄精準度與答題速度，立即進入該側出招階段
+if (f.metrics) {
+f.metrics.attempts++;
+f.metrics.correct++;
+if (f.qStartAt) f.metrics.totalMs += Math.max(500, Date.now() - f.qStartAt);
+}
 row.locked = true;
 renderArenaMath(sideIdx);
 if (f.quizDiff.tier === 'small') {
@@ -6794,8 +7031,10 @@ updateArenaControls(sideIdx);
 
 async function executeArenaSideRest(sideIdx) {
 const cur = arena.fighters[sideIdx];
+if (!cur || cur.busy || arena.ended) return;
 cur.busy = true;
 updateArenaControls(sideIdx);
+try {
 
 const st = cur.effStats;
 const baseHeal = Math.max(1, Math.round(cur.maxHp * 0.2));
@@ -6803,7 +7042,9 @@ let extraSelfHeal = 0;
 if (cur.hero === '黑寡婦') extraSelfHeal = Math.max(1, Math.round(st.int * 1.5));
 else if (cur.hero === '鷹眼') extraSelfHeal = Math.max(1, Math.round(st.int * 0.6));
 const heal = baseHeal + extraSelfHeal;
+const prevRestHp = cur.hp;
 cur.hp = Math.min(cur.maxHp, cur.hp + heal);
+if (cur.metrics) cur.metrics.totalHeal += Math.max(0, cur.hp - prevRestHp) || heal;
 cur.jp = Math.min(10, cur.jp + 1);
 
 if (cur.hero === '美國隊長') cur.buffs.shieldHp = Math.max(cur.buffs.shieldHp || 0, Math.max(1, Math.round(st.int * 1.2)));
@@ -6817,15 +7058,22 @@ SoundFX.playHeal();
 playArenaSelfVfx(sideIdx, 'heal');
 document.getElementById(`arena-log-${sideIdx}`).innerText = `💚 治療回復 +${heal} HP（+1 JP）並發動專屬效果！`;
 await sleep(450);
+} catch (err) {
+console.error('Arena rest error:', err);
+} finally {
 finishArenaSideAction(sideIdx);
+}
 }
 
 async function executeArenaSideAttack(atkSide, actionType, skillNum) {
 const defSide = 1 - atkSide;
 const attacker = arena.fighters[atkSide];
 const defender = arena.fighters[defSide];
+if (!attacker || !defender || attacker.busy || arena.ended) return;
 attacker.busy = true;
 updateArenaControls(atkSide);
+let abortedBeforeCost = false;
+try {
 
 let skillName = '攻擊';
 let dmgMult = 1.0;
@@ -6834,7 +7082,7 @@ if (actionType === 'skill' && skillNum) {
 const sk = HERO_DATA[attacker.hero].skills[skillNum - 1];
 const lv = Math.max(1, Number(attacker.upgrades.skills[skillNum]) || 1);
 const cost = getSkillCost(sk, skillNum - 1);
-if (attacker.jp < cost) { attacker.busy = false; updateArenaControls(atkSide); return; }
+if (attacker.jp < cost) { abortedBeforeCost = true; return; }
 attacker.jp -= cost;
 skillName = sk.n;
 dmgMult = SKILL_BASE_MULT[skillNum - 1] + lv * 0.2;
@@ -6916,6 +7164,7 @@ dmg -= absorbed;
 }
 
 defender.hp = Math.max(0, defender.hp - dmg);
+if (attacker.metrics && dmg > 0) attacker.metrics.totalDmg += dmg;
 const defEl = defSide === 0 ? document.getElementById('ally-box') : document.getElementById('enemy-unit-0');
 if (defEl && dmg > 0) {
 defEl.classList.add('shake-anim');
@@ -6930,7 +7179,9 @@ if (skillFx && skillFx.lifestealPct > 0 && dmg > 0) selfHealTotal += Math.max(1,
 if (mods.vampire > 0 && dmg > 0) selfHealTotal += Math.max(1, Math.round(dmg * mods.vampire / 100));
 if (attacker.buffs.doctorTurns > 0 && dmg > 0) { attacker.buffs.doctorTurns--; selfHealTotal += dmg; }
 if (selfHealTotal > 0) {
+const prevAtkHp = attacker.hp;
 attacker.hp = Math.min(attacker.maxHp, attacker.hp + selfHealTotal);
+if (attacker.metrics) attacker.metrics.totalHeal += Math.max(0, attacker.hp - prevAtkHp) || selfHealTotal;
 SoundFX.playHeal();
 playArenaSelfVfx(atkSide, 'heal');
 }
@@ -6962,6 +7213,7 @@ if (useSense || (dmods.counter > 0 && Math.random() * 100 < dmods.counter)) {
 if (useSense) defender.buffs.guaranteeCounter--;
 const cDmg = Math.min(Math.max(1, Math.floor(attacker.maxHp * 0.25)), Math.max(1, Math.round(dst.atk * (useSense ? 0.8 : 0.6))));
 attacker.hp = Math.max(0, attacker.hp - cDmg);
+if (defender.metrics && cDmg > 0) defender.metrics.totalDmg += cDmg;
 defLog.innerText = `↩️ 反擊造成 ${cDmg} 點傷害！`;
 }
 }
@@ -6969,30 +7221,31 @@ defLog.innerText = `↩️ 反擊造成 ${cDmg} 點傷害！`;
 renderArenaStage();
 
 if (!arena.ended && (defender.hp <= 0 || attacker.hp <= 0)) {
-arena.ended = true;
-const winner = defender.hp <= 0 ? attacker : defender;
-const winSide = defender.hp <= 0 ? (atkSide === 0 ? '🔵 藍方' : '🔴 紅方') : (defSide === 0 ? '🔵 藍方' : '🔴 紅方');
-SoundFX.playLevelUp();
-updateArenaControls(0);
-updateArenaControls(1);
-showModal('🏆 競技場勝利！', `${winSide}【${winner.className}(${winner.classNo}) ${winner.name}・${winner.hero}】獲勝！\n\n是否使用同一組英雄再戰一場？`, {
-showCancel: true,
-onClose: ok => {
-if (ok) startArenaMatch();
-else openArenaMode();
-}
-});
+showArenaResultModal('ko');
 return;
 }
 
 await sleep(300);
+} catch (err) {
+console.error('Arena attack error:', err);
+} finally {
+if (abortedBeforeCost) {
+attacker.busy = false;
+updateArenaControls(atkSide);
+} else if (!arena.ended) {
 finishArenaSideAction(atkSide);
+}
+}
 }
 
 function exitArenaBattle() {
+clearInterval(arena.timer);
+arena.timer = null;
+closeArenaResultModal();
 arena.active = false;
 arena.started = false;
 arena.ended = false;
+updateArenaTimerUI();
 student = arena.savedStudent;
 battle.busy = false;
 battle.enemies = [];
@@ -7006,10 +7259,11 @@ resizeViewport();
 showScreen('screen-login');
 }
 
-// 競技場真・多點觸控委派（支援互動白板／平板左右兩邊同時多指點擊，不互相阻擋）
+// 競技場真・多點觸控委派（支援互動白板／平板左右同時獨立輸入，並允許答題區上下拖拉捲動）
 (function bindArenaMultiTouch() {
 const deck = document.getElementById('arena-dual-deck');
 if (!deck) return;
+let lastTouchTime = 0;
 
 function dispatchArenaTarget(el) {
 if (!el || el.disabled) return;
@@ -7026,34 +7280,81 @@ else if (act === 'addterm') arenaAddTerm(side, Number(el.dataset.row));
 else if (act === 'rmterm') arenaRemoveSecondTerm(side, Number(el.dataset.row));
 }
 
-if (window.PointerEvent) {
-deck.addEventListener('pointerdown', e => {
-const target = e.target.closest('[data-act]');
-if (!target) return;
-e.preventDefault();
-dispatchArenaTarget(target);
-}, { passive: false });
-} else {
+// 1) 觸控螢幕／互動白板：逐一處理 changedTouches 內每隻新按下的手指，互不干擾
 deck.addEventListener('touchstart', e => {
-let handled = false;
+lastTouchTime = Date.now();
+let hitFixedBtn = false;
 for (let i = 0; i < e.changedTouches.length; i++) {
 const t = e.changedTouches[i];
 const el = document.elementFromPoint(t.clientX, t.clientY);
 const target = el ? el.closest('[data-act]') : null;
 if (target) {
-handled = true;
+const inMathBox = !!target.closest('.arena-math-box');
+if (!inMathBox) hitFixedBtn = true;
 dispatchArenaTarget(target);
 }
 }
-if (handled) e.preventDefault();
+// 只鎖定鍵盤與技能鍵，答題區內永遠保留上下拖拉捲動
+if (hitFixedBtn) e.preventDefault();
 }, { passive: false });
+
+// 2) 電腦滑鼠／觸控筆點擊（避開觸控後瀏覽器自動補發的模擬滑鼠事件）
 deck.addEventListener('mousedown', e => {
+if (Date.now() - lastTouchTime < 500) return;
 const target = e.target.closest('[data-act]');
 if (!target) return;
-e.preventDefault();
+if (!target.closest('.arena-math-box')) e.preventDefault();
 dispatchArenaTarget(target);
 });
+
+// 3) 通用上下拖拉捲動（同時支援滑鼠拖拉、互動白板筆拖拉及觸控拖拉）
+['arena-math-0', 'arena-math-1', 'math-display'].forEach(boxId => {
+const box = document.getElementById(boxId);
+if (!box) return;
+let dragging = false, startY = 0, startScroll = 0, activeTouchId = null;
+
+box.addEventListener('mousedown', e => {
+dragging = true;
+startY = e.clientY;
+startScroll = box.scrollTop;
+});
+window.addEventListener('mousemove', e => {
+if (!dragging) return;
+const dy = e.clientY - startY;
+if (Math.abs(dy) > 3) box.scrollTop = startScroll - dy;
+});
+window.addEventListener('mouseup', () => { dragging = false; });
+
+box.addEventListener('touchstart', e => {
+if (activeTouchId !== null) return;
+const t = e.changedTouches[0];
+if (!t) return;
+activeTouchId = t.identifier;
+startY = t.clientY;
+startScroll = box.scrollTop;
+}, { passive: true });
+box.addEventListener('touchmove', e => {
+if (activeTouchId === null) return;
+for (let i = 0; i < e.changedTouches.length; i++) {
+const t = e.changedTouches[i];
+if (t.identifier === activeTouchId) {
+const dy = t.clientY - startY;
+if (Math.abs(dy) > 3) {
+box.scrollTop = startScroll - dy;
+e.preventDefault();
 }
+break;
+}
+}
+}, { passive: false });
+const endTouch = e => {
+for (let i = 0; i < e.changedTouches.length; i++) {
+if (e.changedTouches[i].identifier === activeTouchId) { activeTouchId = null; break; }
+}
+};
+box.addEventListener('touchend', endTouch, { passive: true });
+box.addEventListener('touchcancel', endTouch, { passive: true });
+});
 })();
 
 // 初始化
