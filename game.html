@@ -4070,6 +4070,21 @@ showPassiveTag(`🔧修復 +${repairAmt} HP${remText}`);
 updateBattleBars();
 }
 
+function reportGameMathAnalytics(qType, attemptsDelta, errorsDelta) {
+// 只紀錄「任務」及「討伐戰」數據，PVP 競技場絕不計算
+if (!student || (typeof arena !== 'undefined' && arena.active)) return;
+if (![1, 2, 3].includes(Number(qType))) return;
+sendToGAS({
+action: 'logGameMathStats',
+cls: student.className,
+no: student.classNo,
+name: student.name,
+qType: Number(qType),
+attemptsDelta: attemptsDelta,
+errorsDelta: errorsDelta
+});
+}
+
 async function submitMathAnswer() {
 if (battle.phase !== 'math' || battle.busy) return;
 const row = quiz.rows[quiz.activeRow];
@@ -4104,8 +4119,9 @@ const q = quiz.q;
 
 
 if (simpN !== q.ansN || simpD !== q.ansD) {
-// 答錯處理：紀錄動態難度錯誤 + 敵人破防反擊
+// 答錯處理：紀錄動態難度錯誤 + 上傳學習情況分析（任務及討伐戰，不含 PVP）
 battle.quizDiff.hadErrorThisQ = true;
+reportGameMathAnalytics(q.type, 1, 1);
 if (arena.active && arena.started) {
 setBattleLog('❌ 計算有誤！失去本次行動機會，換對手回合！');
 await sleep(750);
@@ -4181,7 +4197,8 @@ return;
 }
 
 
-// 最終答案正確！
+// 最終答案正確！上傳學習情況分析（任務及討伐戰，不含 PVP）
+reportGameMathAnalytics(q.type, 1, 0);
 row.locked = true;
 renderMathDisplay();
 
