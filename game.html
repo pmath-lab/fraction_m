@@ -1007,8 +1007,9 @@ padding: 9px 8px; text-align: center; border-bottom: 1px solid rgba(148, 163, 18
 </div>
 <div class="host-actions">
 <select class="host-lv-select" id="host-raid-level" onchange="changeHostRaidLevel()">
-<option value="1">討伐 LV 1 (1600×人)</option>
-<option value="2">討伐 LV 2 (2400×人・預告技)</option>
+<option value="1">討伐 LV 1：洛基 (1600×人)</option>
+<option value="2">討伐 LV 2：洛基 (2400×人・預告技)</option>
+<option value="3">討伐 LV 3：薩諾斯 (3400×人・無限寶石)</option>
 </select>
 <button class="host-ctrl-btn" id="host-start-btn" onclick="startHostRaid()">▶ 開始討伐</button>
 <button class="host-ctrl-btn danger" onclick="exitRaidHost()">結束 / 返回</button>
@@ -1026,7 +1027,7 @@ padding: 9px 8px; text-align: center; border-bottom: 1px solid rgba(148, 163, 18
 <div class="host-boss-zone" id="host-boss-zone">
 <div class="host-boss-hp-wrap">
 <div style="display:flex;justify-content:space-between;font-size:15px;font-weight:900;color:#fff;">
-<span id="host-boss-title">😈 終極薩諾斯</span>
+<span id="host-boss-title">😈 洛基</span>
 <span id="host-boss-hp-text" style="color:#fca5a5;">16000 / 16000</span>
 </div>
 <div class="host-boss-hp-bar-bg"><div class="host-boss-hp-fill" id="host-boss-hp-fill"></div></div>
@@ -1167,7 +1168,7 @@ padding: 9px 8px; text-align: center; border-bottom: 1px solid rgba(148, 163, 18
 <div id="arena-timer-badge">⏱️ 02:00</div>
 <div id="raid-boss-hud">
 <div style="display:flex;justify-content:space-between;font-size:12px;font-weight:900;color:#fde047;margin-bottom:3px;">
-<span id="raid-boss-name">😈 終極薩諾斯</span>
+<span id="raid-boss-name">😈 洛基</span>
 <span id="raid-boss-hp-text">16000 / 16000</span>
 </div>
 <div class="hp-container" style="height:10px;"><div class="hp-fill" id="raid-boss-hp-bar" style="background:linear-gradient(90deg,#dc2626,#f87171);"></div></div>
@@ -1514,6 +1515,11 @@ const BATTLE_BGS = Array.from({ length: 12 }, (_, i) => `https://pmath-lab.githu
 
 
 const RAID_BOSS_IMG = 'https://pmath-lab.github.io/fraction_m/marvel_foe14.png';
+const RAID_LV3_BOSS_IMG = 'https://pmath-lab.github.io/fraction_m/marvel_foe18.png';
+function getRaidBossImage(raid) {
+const rLv = (raid && raid.bossStats && Number(raid.bossStats.raidLevel) === 3) ? 3 : 1;
+return rLv === 3 ? RAID_LV3_BOSS_IMG : RAID_BOSS_IMG;
+}
 
 function renderAvatarHtml(icon, altText) {
 const val = String(icon || '');
@@ -1570,7 +1576,7 @@ subMenuMode: null, healTargetPhase: false, pendingHealParam: 0,
 missionMoneyEarned: 0,
 isRaid: false, raidPin: null, raidTotalDmg: 0, raidTotalHeal: 0, raidTotalCorrect: 0, pendingRaidCorrect: 0, isResting: false, restCorrectCount: 0,
 quizDiff: { tier: 'small', smallDoneCount: 0, hadErrorThisQ: false },
-buffs: { shieldHp: 0, shieldTurns: 0, shieldPct: 0, atkUpTurns: 0, atkUpPct: 0, atkFlatTurns: 0, atkFlatBonus: 0, staFlatTurns: 0, staFlatBonus: 0, blockHits: 0, dodgeUpTurns: 0, dodgeUpPct: 0, guaranteeCounter: 0, guaranteedDodgeHits: 0, teamDodgeOnceCount: 0, teamDodgeOncePct: 30, repairQuestions: 0, atkBoostCharges: 0, atkBoostPct: 30, doctorTurns: 0 }
+buffs: { shieldHp: 0, shieldTurns: 0, shieldPct: 0, atkUpTurns: 0, atkUpPct: 0, atkFlatTurns: 0, atkFlatBonus: 0, staFlatTurns: 0, staFlatBonus: 0, blockHits: 0, dodgeUpTurns: 0, dodgeUpPct: 0, guaranteeCounter: 0, guaranteedDodgeHits: 0, teamDodgeOnceCount: 0, teamDodgeOncePct: 30, repairQuestions: 0, atkBoostCharges: 0, atkBoostPct: 30, doctorTurns: 0, demoralizedQuestions: 0, mindDrainQuestions: 0 }
 };
 
 
@@ -2157,7 +2163,7 @@ battle.selectedTarget = null;
 battle.subMenuMode = null;
 battle.missionMoneyEarned = 0;
 battle.quizDiff = { tier: 'small', smallDoneCount: 0, hadErrorThisQ: false };
-battle.buffs = { shieldHp: 0, shieldTurns: 0, shieldPct: 0, atkUpTurns: 0, atkUpPct: 0, atkFlatTurns: 0, atkFlatBonus: 0, staFlatTurns: 0, staFlatBonus: 0, blockHits: 0, dodgeUpTurns: 0, dodgeUpPct: 0, guaranteeCounter: 0, guaranteedDodgeHits: 0, teamDodgeOnceCount: 0, teamDodgeOncePct: 30, repairQuestions: 0, atkBoostCharges: 0, atkBoostPct: 30, doctorTurns: 0 };
+battle.buffs = { shieldHp: 0, shieldTurns: 0, shieldPct: 0, atkUpTurns: 0, atkUpPct: 0, atkFlatTurns: 0, atkFlatBonus: 0, staFlatTurns: 0, staFlatBonus: 0, blockHits: 0, dodgeUpTurns: 0, dodgeUpPct: 0, guaranteeCounter: 0, guaranteedDodgeHits: 0, teamDodgeOnceCount: 0, teamDodgeOncePct: 30, repairQuestions: 0, atkBoostCharges: 0, atkBoostPct: 30, doctorTurns: 0, demoralizedQuestions: 0, mindDrainQuestions: 0 };
 
 
 document.getElementById('battle-student-name').innerText = `${student.hero} LV.${student.levels[student.hero] || 1}`;
@@ -2218,7 +2224,7 @@ battle.pendingAction = null;
 battle.pendingSkillNum = null;
 battle.selectedTarget = null;
 battle.subMenuMode = null;
-battle.buffs = { shieldHp: 0, shieldTurns: 0, shieldPct: 0, atkUpTurns: 0, atkUpPct: 0, atkFlatTurns: 0, atkFlatBonus: 0, staFlatTurns: 0, staFlatBonus: 0, blockHits: 0, dodgeUpTurns: 0, dodgeUpPct: 0, guaranteeCounter: 0, guaranteedDodgeHits: 0, teamDodgeOnceCount: 0, teamDodgeOncePct: 30, repairQuestions: 0, atkBoostCharges: 0, atkBoostPct: 30, doctorTurns: 0 };
+battle.buffs = { shieldHp: 0, shieldTurns: 0, shieldPct: 0, atkUpTurns: 0, atkUpPct: 0, atkFlatTurns: 0, atkFlatBonus: 0, staFlatTurns: 0, staFlatBonus: 0, blockHits: 0, dodgeUpTurns: 0, dodgeUpPct: 0, guaranteeCounter: 0, guaranteedDodgeHits: 0, teamDodgeOnceCount: 0, teamDodgeOncePct: 30, repairQuestions: 0, atkBoostCharges: 0, atkBoostPct: 30, doctorTurns: 0, demoralizedQuestions: 0, mindDrainQuestions: 0 };
 hideSkillMenus();
 renderEnemies();
 setBattleLog(isBoss ? `⚠️ 首領【${m.boss.name}】現身！請解題累積能量！` : `⚔️ 遭遇 ${battle.enemies.length} 名敵人！請開始解題！`);
@@ -2288,6 +2294,8 @@ if (battle.buffs && battle.buffs.repairQuestions > 0) statusTags.push(`🔧修�
 if (battle.buffs && battle.buffs.atkFlatTurns > 0) statusTags.push(`⚡攻+${battle.buffs.atkFlatBonus}(${battle.buffs.atkFlatTurns})`);
 if (battle.buffs && battle.buffs.staFlatTurns > 0) statusTags.push(`💪體+${battle.buffs.staFlatBonus}(${battle.buffs.staFlatTurns})`);
 if (battle.buffs && battle.buffs.doctorTurns > 0) statusTags.push(`🩺醫生×${battle.buffs.doctorTurns}`);
+if (battle.buffs && battle.buffs.demoralizedQuestions > 0) statusTags.push(`💜失去鬥志×${battle.buffs.demoralizedQuestions}`);
+if (battle.buffs && battle.buffs.mindDrainQuestions > 0) statusTags.push(`🟡心靈侵蝕×${battle.buffs.mindDrainQuestions}`);
 const tagSuffix = statusTags.length > 0 ? ` ${statusTags.join(' ')}` : '';
 document.getElementById('ally-hp-text').innerText = `${battle.allyHp}/${battle.allyMaxHp}${tagSuffix}`;
 document.getElementById('ally-jp-text').innerText = `⚡ ${battle.allyJp}/10`;
@@ -3171,8 +3179,10 @@ weakTriggered = true;
 }
 
 
+const isDemoralized = battle.buffs && battle.buffs.demoralizedQuestions > 0;
 const flatAtk = (battle.buffs && battle.buffs.atkFlatTurns > 0) ? (battle.buffs.atkFlatBonus || 5) : 0;
-const effAtk = st.atk + flatAtk;
+const effAtk = isDemoralized ? 0 : (st.atk + flatAtk);
+if (isDemoralized) showPassiveTag('💜失去鬥志 攻擊力為0');
 const baseAtk = (actionType === 'skill' ? (effAtk + st.int * 0.4) : effAtk) * atkBuffMult;
 const extraStaDmg = (skillFx && skillFx.staDmgRatio) ? Math.round(st.sta * skillFx.staDmgRatio) : 0;
 const extraAgiDmg = (skillFx && skillFx.agiDmgRatio) ? Math.round(st.agi * skillFx.agiDmgRatio) : 0;
@@ -4269,6 +4279,21 @@ return;
 }
 }
 
+
+if (battle.isRaid && !battle.isResting) {
+// 若預告期間學生答對題目，立即取消自己的無限手套／力量寶石／心靈寶石預告！
+cancelMyCancellableRaidTelegraphs();
+// 處理薩諾斯負面狀態持續題數（失去鬥志 2 題 / 心靈寶石 2 題）
+if (battle.buffs && battle.buffs.demoralizedQuestions > 0) {
+battle.buffs.demoralizedQuestions--;
+if (battle.buffs.demoralizedQuestions <= 0) showPassiveTag('✨ 失去鬥志已解除！');
+}
+if (battle.buffs && battle.buffs.mindDrainQuestions > 0) {
+battle.allyJp = Math.max(0, battle.allyJp - 5);
+battle.buffs.mindDrainQuestions--;
+showPassiveTag(`🟡心靈寶石 扣5JP${battle.buffs.mindDrainQuestions > 0 ? `(剩${battle.buffs.mindDrainQuestions}題)` : '(解除)'}`);
+}
+}
 
 triggerRepairHeal(true);
 battle.phase = 'action';
@@ -5579,7 +5604,7 @@ const msg = document.getElementById('login-msg');
 msg.innerText = '🔥 正在建立討伐戰房間...';
 const selLvEl = document.getElementById('host-raid-level');
 if (selLvEl) { selLvEl.value = '1'; selLvEl.disabled = false; }
-const res = await sendToGAS({ action: 'createRaid', bossName: '終極薩諾斯', bossIcon: RAID_BOSS_IMG, raidLevel: 1 });
+const res = await sendToGAS({ action: 'createRaid', bossName: '洛基', bossIcon: RAID_BOSS_IMG, raidLevel: 1 });
 if (!res.success) {
 msg.innerText = '❌ ' + (res.message || '建立失敗');
 return;
@@ -5610,9 +5635,9 @@ raidHost.timer = setInterval(pollHostRaid, 2200);
 
 
 async function pollHostRaid() {
-if (!raidHost.pin) return;
+if (!raidHost.pin || raidHost.levelChanging) return;
 const res = await sendToGAS({ action: 'getRaidState', pin: raidHost.pin, isHost: true });
-if (!res.success || !res.raid) return;
+if (!res.success || !res.raid || raidHost.levelChanging) return;
 raidHost.lastRaid = res.raid;
 renderHostRaid(res.raid);
 
@@ -5628,11 +5653,24 @@ showHostRaidResult(res.raid);
 async function changeHostRaidLevel() {
 if (!raidHost.pin) return;
 const sel = document.getElementById('host-raid-level');
-const lv = Number(sel ? sel.value : 1) === 2 ? 2 : 1;
+const lv = [1, 2, 3].includes(Number(sel ? sel.value : 1)) ? Number(sel.value) : 1;
+raidHost.levelChanging = true;
+if (sel) sel.disabled = true;
+const statusEl = document.getElementById('host-status-label');
+if (statusEl) statusEl.innerText = `⏳ 正在切換至討伐戰 LV ${lv}...`;
+try {
 const res = await sendToGAS({ action: 'setRaidLevel', pin: raidHost.pin, raidLevel: lv });
 if (res && res.success && res.raid) {
 raidHost.lastRaid = res.raid;
+const actualLv = (res.raid.bossStats && Number(res.raid.bossStats.raidLevel)) || 1;
 renderHostRaid(res.raid);
+if (actualLv !== lv && statusEl) {
+statusEl.innerText = `⚠️ 後端回傳 LV ${actualLv}，請確認 Apps Script 已貼上最新 Code.gs 並部署「新版本」！`;
+}
+}
+} finally {
+raidHost.levelChanging = false;
+if (sel && raidHost.lastRaid && raidHost.lastRaid.status === 'waiting') sel.disabled = false;
 }
 }
 
@@ -5640,7 +5678,7 @@ async function startHostRaid() {
 if (!raidHost.pin) return;
 const btn = document.getElementById('host-start-btn');
 const sel = document.getElementById('host-raid-level');
-const lv = Number(sel ? sel.value : 1) === 2 ? 2 : 1;
+const lv = [1, 2, 3].includes(Number(sel ? sel.value : 1)) ? Number(sel.value) : 1;
 btn.disabled = true;
 btn.innerText = '⚔️ 討伐進行中';
 if (sel) sel.disabled = true;
@@ -5673,8 +5711,8 @@ function renderHostRaid(raid) {
 const count = raid.players.length;
 const effCount = Math.max(10, count);
 document.getElementById('host-player-count').innerText = `${count} / 30`;
-const rLv = (raid.bossStats && Number(raid.bossStats.raidLevel) === 2) ? 2 : 1;
-const hpUnit = rLv === 2 ? 2400 : 1600;
+const rLv = (raid.bossStats && [1, 2, 3].includes(Number(raid.bossStats.raidLevel))) ? Number(raid.bossStats.raidLevel) : 1;
+const hpUnit = rLv === 3 ? 3400 : (rLv === 2 ? 2400 : 1600);
 const selLv = document.getElementById('host-raid-level');
 if (selLv) { selLv.value = String(rLv); selLv.disabled = raid.status !== 'waiting'; }
 document.getElementById('host-boss-hp-rule').innerText = `LV ${rLv}｜HP = ${hpUnit} × ${effCount}人${count < 10 ? ' (不足10人以10人計)' : ''}`;
@@ -5684,7 +5722,7 @@ raid.status === 'active' ? '⚔️ 全員討伐激戰中！' :
 raid.status === 'victory' ? '🏆 討伐成功！BIG BOSS 已被擊敗！' : '🛑 討伐已結束';
 
 
-const raidBossImg = /^https?:\/\//i.test(String(raid.bossIcon || '')) ? raid.bossIcon : RAID_BOSS_IMG;
+const raidBossImg = getRaidBossImage(raid);
 document.getElementById('host-boss-title').innerText = formatBossTitle(raid.bossIcon, raid.bossName);
 document.getElementById('host-boss-hp-text').innerText = `${raid.bossHp} / ${raid.bossMaxHp}`;
 document.getElementById('host-boss-hp-fill').style.width = `${Math.max(0, Math.min(100, (raid.bossHp / raid.bossMaxHp) * 100))}%`;
@@ -5784,9 +5822,13 @@ const pendingAtks = (raid.bossStats && Array.isArray(raid.bossStats.bossAttacks)
 if (raid.status === 'active' && pendingAtks.length > 0) {
 const soonest = pendingAtks.sort((a, b) => a.hitAt - b.hitAt)[0];
 const secLeft = Math.max(1, Math.ceil((soonest.hitAt - nowTs) / 1000));
-hostTeleEl.innerText = soonest.type === 'all'
-? `🚨 BOSS 全體攻擊預告！${secLeft} 秒後轟擊全場！`
-: `⚠️ BOSS 鎖定 ${soonest.targetRows.length} 位特工！${secLeft} 秒後發動攻擊！`;
+const hostSkillLabel =
+soonest.type === 'all' ? `🚨 全體攻擊預告！${secLeft} 秒後轟擊全場！`
+: soonest.type === 'gauntlet' ? `🧤 無限手套預告（鎖定 ${soonest.targetRows.length} 人）！${secLeft} 秒後強制休整（答題可解除）`
+: soonest.type === 'power_stone' ? `🟣 力量寶石預告（鎖定 ${soonest.targetRows.length} 人）！${secLeft} 秒後失去鬥志（答題可解除）`
+: soonest.type === 'mind_stone' ? `🟡 心靈寶石預告（鎖定 ${soonest.targetRows.length} 人）！${secLeft} 秒後扣 5 JP（答題可解除）`
+: `⚠️ 普通攻擊預告（鎖定 ${soonest.targetRows.length} 人）！${secLeft} 秒後發動攻擊！`;
+hostTeleEl.innerText = hostSkillLabel;
 hostTeleEl.classList.add('show');
 } else {
 hostTeleEl.classList.remove('show');
@@ -6130,7 +6172,7 @@ battle.pendingSkillNum = null;
 battle.selectedTarget = null;
 battle.subMenuMode = null;
 battle.quizDiff = { tier: 'small', smallDoneCount: 0, hadErrorThisQ: false };
-battle.buffs = { shieldHp: 0, shieldTurns: 0, shieldPct: 0, atkUpTurns: 0, atkUpPct: 0, atkFlatTurns: 0, atkFlatBonus: 0, staFlatTurns: 0, staFlatBonus: 0, blockHits: 0, dodgeUpTurns: 0, dodgeUpPct: 0, guaranteeCounter: 0, guaranteedDodgeHits: 0, teamDodgeOnceCount: 0, teamDodgeOncePct: 30, repairQuestions: 0, atkBoostCharges: 0, atkBoostPct: 30, doctorTurns: 0 };
+battle.buffs = { shieldHp: 0, shieldTurns: 0, shieldPct: 0, atkUpTurns: 0, atkUpPct: 0, atkFlatTurns: 0, atkFlatBonus: 0, staFlatTurns: 0, staFlatBonus: 0, blockHits: 0, dodgeUpTurns: 0, dodgeUpPct: 0, guaranteeCounter: 0, guaranteedDodgeHits: 0, teamDodgeOnceCount: 0, teamDodgeOncePct: 30, repairQuestions: 0, atkBoostCharges: 0, atkBoostPct: 30, doctorTurns: 0, demoralizedQuestions: 0, mindDrainQuestions: 0 };
 
 
 raidClient.pin = raid.pin;
@@ -6174,7 +6216,7 @@ waitOverlay.classList.remove('show');
 }
 
 
-const raidBossImg = /^https?:\/\//i.test(String(raid.bossIcon || '')) ? raid.bossIcon : RAID_BOSS_IMG;
+const raidBossImg = getRaidBossImage(raid);
 document.getElementById('raid-boss-name').innerText = formatBossTitle(raid.bossIcon, raid.bossName);
 document.getElementById('raid-boss-hp-text').innerText = `${raid.bossHp} / ${raid.bossMaxHp}`;
 document.getElementById('raid-boss-hp-bar').style.width = `${Math.max(0, Math.min(100, (raid.bossHp / raid.bossMaxHp) * 100))}%`;
@@ -6358,13 +6400,40 @@ if (!activeWarning || a.hitAt < activeWarning.hitAt) activeWarning = a;
 if (activeWarning && !battle.isResting) {
 const sec = Math.max(1, Math.ceil((activeWarning.hitAt - estServerNow) / 1000));
 if (teleTxt) {
-teleTxt.innerText = activeWarning.type === 'all'
-? `🚨 BOSS 全體攻擊預告！${sec} 秒後命中！`
-: `⚠️ BOSS 鎖定攻擊預告！${sec} 秒後命中！`;
+if (activeWarning.type === 'all') teleTxt.innerText = `🚨 BOSS 全體攻擊預告！${sec} 秒後命中！`;
+else if (activeWarning.type === 'gauntlet') teleTxt.innerText = `🧤 無限手套！${sec} 秒後進入休整（答對1題解除！）`;
+else if (activeWarning.type === 'power_stone') teleTxt.innerText = `🟣 力量寶石！${sec} 秒後失去鬥志（答對1題解除！）`;
+else if (activeWarning.type === 'mind_stone') teleTxt.innerText = `🟡 心靈寶石！${sec} 秒後扣 5 JP（答對1題解除！）`;
+else teleTxt.innerText = `⚠️ BOSS 鎖定攻擊預告！${sec} 秒後命中！`;
 }
 teleOv.classList.add('show');
 } else {
 teleOv.classList.remove('show');
+}
+}
+
+function cancelMyCancellableRaidTelegraphs() {
+if (!battle.isRaid || !raidClient.lastRaid || !student) return;
+if (!raidClient.resolvedAttackIds) raidClient.resolvedAttackIds = new Set();
+const attacks = (raidClient.lastRaid.bossStats && Array.isArray(raidClient.lastRaid.bossStats.bossAttacks))
+? raidClient.lastRaid.bossStats.bossAttacks : [];
+const estServerNow = Date.now() + (raidClient.clockOffset || 0);
+const myRow = Number(student.rowIndex);
+let cancelledNames = [];
+attacks.forEach(a => {
+if (!a || !a.id || raidClient.resolvedAttackIds.has(a.id)) return;
+if (!Array.isArray(a.targetRows) || !a.targetRows.includes(myRow)) return;
+const isCancellable = a.cancellable || a.type === 'gauntlet' || a.type === 'power_stone' || a.type === 'mind_stone';
+if (isCancellable && estServerNow < a.hitAt) {
+raidClient.resolvedAttackIds.add(a.id);
+const nm = a.type === 'gauntlet' ? '無限手套' : a.type === 'power_stone' ? '力量寶石' : '心靈寶石';
+cancelledNames.push(nm);
+}
+});
+if (cancelledNames.length > 0) {
+SoundFX.playDodge();
+showPassiveTag(`✨ 答題解除【${cancelledNames.join('、')}】預告！`);
+syncRaidTelegraphUI();
 }
 }
 
@@ -6378,6 +6447,32 @@ waitGuard++;
 if (!battle.isRaid || battle.isResting || battle.allyHp <= 0) return;
 const teleOv = document.getElementById('raid-telegraph-overlay');
 if (teleOv) teleOv.classList.remove('show');
+
+if (atkObj.type === 'gauntlet') {
+showComicSFX('SNAP!');
+showPassiveTag('🧤 無限手套彈指！直接進入休整狀態！');
+enterRaidRestingState();
+return;
+}
+if (atkObj.type === 'power_stone') {
+battle.buffs.demoralizedQuestions = 2;
+updateBattleBars();
+showComicSFX('WEAK!');
+showPassiveTag('🟣 力量寶石：失去鬥志（攻擊力歸0，持續2題）');
+setBattleLog('🟣 受到力量寶石影響「失去鬥志」，接下來 2 題攻擊力變為 0！');
+return;
+}
+if (atkObj.type === 'mind_stone') {
+battle.allyJp = Math.max(0, battle.allyJp - 5);
+battle.buffs.mindDrainQuestions = 2;
+updateBattleBars();
+updateActionButtons();
+showComicSFX('-5 JP!');
+showPassiveTag('🟡 心靈寶石：扣5JP（持續2題）');
+setBattleLog('🟡 受到心靈寶石影響，立即扣除 5 JP（持續 2 題）！');
+return;
+}
+
 const label = atkObj.type === 'all' ? 'BOSS 全體攻擊' : 'BOSS 普通攻擊';
 showPassiveTag(`💥 ${label} 命中！`);
 await executeEnemyTurn(false, true);
