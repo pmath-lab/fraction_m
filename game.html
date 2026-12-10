@@ -2060,16 +2060,42 @@ el.innerText = syncing ? '🔄 同步中...' : '☁️ 已同步';
 
 
 async function sendToGAS(payload) {
+const act = payload && payload.action ? String(payload.action) : '';
+const noRetry = (act === 'getRaidState' || act === 'logGameMathStats');
+const maxAttempts = noRetry ? 1 : 4;
+const baseDelays = [450, 950, 1700];
+for (let attempt = 0; attempt < maxAttempts; attempt++) {
 try {
 const res = await fetch(GAS_URL, {
 method: 'POST',
 headers: { 'Content-Type': 'text/plain;charset=utf-8' },
 body: JSON.stringify(payload)
 });
-return await res.json();
+const data = await res.json();
+const msgStr = data && data.message ? String(data.message) : '';
+const isLockBusy = !!(data && !data.success && (
+data.retryable === true ||
+msgStr.includes('鎖定逾時') ||
+msgStr.includes('佔用鎖定') ||
+msgStr.includes('忙碌') ||
+msgStr.includes('Lock')
+));
+if (isLockBusy && attempt < maxAttempts - 1) {
+const waitMs = (baseDelays[attempt] || 1500) + Math.floor(Math.random() * 350);
+await new Promise(r => setTimeout(r, waitMs));
+continue;
+}
+return data;
 } catch (err) {
+if (attempt < maxAttempts - 1 && !noRetry) {
+const waitMs = (baseDelays[attempt] || 1500) + Math.floor(Math.random() * 350);
+await new Promise(r => setTimeout(r, waitMs));
+continue;
+}
 return { success: false, message: '連線失敗：' + err.message };
 }
+}
+return { success: false, message: '伺服器忙碌中，請稍候再試' };
 }
 
 
@@ -3702,6 +3728,7 @@ executePlayerAttack('skill', battle.pendingSkillNum, idx);
 
 async function executeRestAction(extraParam = 0) {
 battle.busy = true;
+try {
 battle.targetPhase = false;
 hideSkillMenus();
 updateActionButtons();
@@ -3931,7 +3958,8 @@ if (battle.isRaid) {
 const correctDelta = battle.pendingRaidCorrect || 0;
 battle.pendingRaidCorrect = 0;
 battle.raidTotalHeal = (battle.raidTotalHeal || 0) + actualHeal;
-const res = await sendToGAS({
+// 背景非阻塞同步治療／團隊增益，避免伺服器排隊時鎖死學生畫面
+sendToGAS({
 action: 'raidAttack', pin: battle.raidPin, rowIndex: student.rowIndex,
 actionType: 'rest', heal: actualHeal, skillName: restSkillName,
 shieldAmount, extraShieldCount,
@@ -3943,16 +3971,25 @@ widowTeamHealAmount, widowTeamHealCount,
 hawkeyeTeamHealAmount, hawkeyeTeamHealCount,
 scarletTeamHealExtra, scarletTeamCount, lokiTeamCount, antmanTeamCount, hawkeyeTeamJp: hawkeyeTeamHealCount > 0 ? 1 : 0,
 curHp: battle.allyHp, maxHp: battle.allyMaxHp, correctDelta
-});
-if (res && res.success && res.raid) applyRaidStateToClient(res.raid);
+}).then(res => {
+if (res && res.success && res.raid && battle.isRaid) applyRaidStateToClient(res.raid);
+}).catch(err => console.warn('raid rest sync error:', err));
 }
 
 await executeEnemyTurn(false);
+} catch (err) {
+console.error('executeRestAction error:', err);
+battle.phase = 'math';
+} finally {
+battle.busy = false;
+updateActionButtons();
+}
 }
 
 
 async function executePlayerAttack(actionType, skillNum, target) {
 battle.busy = true;
+try {
 battle.targetPhase = false;
 hideSkillMenus();
 renderEnemies();
@@ -4261,22 +4298,22 @@ showComicSFX(critTriggered ? 'CRIT!' : 'POW!');
 setBattleLog(`⚔️ 使用【${skillName}】造成 ${totalDmg} 點傷害！`);
 
 
-let raidPromise = null;
 if (battle.isRaid && totalDmg > 0) {
 const correctDelta = battle.pendingRaidCorrect || 0;
 battle.pendingRaidCorrect = 0;
 battle.raidTotalDmg = (battle.raidTotalDmg || 0) + totalDmg;
 const raidHealReport = totalBonusHeal + doctorHealAmt;
 if (raidHealReport > 0) battle.raidTotalHeal = (battle.raidTotalHeal || 0) + raidHealReport;
-raidPromise = sendToGAS({
+// 背景非阻塞同步傷害／治療，避免 GAS 鎖定排隊導致學生答題後畫面卡死
+sendToGAS({
 action: 'raidAttack', pin: battle.raidPin, rowIndex: student.rowIndex,
 actionType, damage: totalDmg, heal: raidHealReport,
 doctorHealAmount: doctorHealAmt,
 skillName, isCrit: critTriggered,
 curHp: battle.allyHp, maxHp: battle.allyMaxHp, correctDelta
 }).then(res => {
-if (res && res.success && res.raid) applyRaidStateToClient(res.raid);
-});
+if (res && res.success && res.raid && battle.isRaid) applyRaidStateToClient(res.raid);
+}).catch(err => console.warn('raid attack sync error:', err));
 }
 
 
@@ -4294,9 +4331,6 @@ renderEnemies();
 }
 
 
-if (raidPromise) await raidPromise;
-
-
 if (battle.isRaid) {
 if (raidClient.status === 'victory' || raidClient.status === 'ended') return;
 await executeEnemyTurn(false);
@@ -4310,12 +4344,20 @@ await handleWaveVictory();
 } else {
 await executeEnemyTurn(false);
 }
+} catch (err) {
+console.error('executePlayerAttack error:', err);
+battle.phase = 'math';
+} finally {
+battle.busy = false;
+updateActionButtons();
+}
 }
 
 
 async function executeEnemyTurn(isWrongAnswer, keepCurrentQuestion = false) {
 const prevPhase = battle.phase;
 battle.busy = true;
+try {
 const st = getEffectiveStats().total;
 const mods = getPlayerModifiers();
 const aliveEnemies = battle.enemies.map((e, i) => ({ e, i })).filter(x => x.e.alive);
@@ -4609,6 +4651,13 @@ updateActionButtons();
 generateMathQuestion();
 } else {
 battle.phase = 'math';
+updateActionButtons();
+}
+} catch (err) {
+console.error('executeEnemyTurn error:', err);
+battle.phase = 'math';
+} finally {
+battle.busy = false;
 updateActionButtons();
 }
 }
@@ -5907,7 +5956,118 @@ osc.stop(now + idx * 0.085 + (idx === notes.length - 1 ? 0.55 : 0.25));
 } catch (e) {}
 }
 
-return { playHeal, playShield, playDodge, playRepair, playTargetLock, playSkill, playLevelUp };
+function playBossSkill(type) {
+const ctx = getCtx();
+if (!ctx) return;
+try {
+const now = ctx.currentTime;
+const t = String(type || 'single');
+if (t === 'gauntlet' || t === 'snap_forced') {
+// 無限手套彈指：清脆高頻彈指聲 + 深沉宇宙重低音震波
+const snap = ctx.createOscillator();
+const snapG = ctx.createGain();
+snap.type = 'triangle';
+snap.frequency.setValueAtTime(2400, now);
+snap.frequency.exponentialRampToValueAtTime(420, now + 0.055);
+snapG.gain.setValueAtTime(0.18, now);
+snapG.gain.exponentialRampToValueAtTime(0.0001, now + 0.07);
+snap.connect(snapG); snapG.connect(ctx.destination);
+snap.start(now); snap.stop(now + 0.075);
+
+const boom = ctx.createOscillator();
+const boomG = ctx.createGain();
+boom.type = 'sine';
+boom.frequency.setValueAtTime(160, now + 0.04);
+boom.frequency.exponentialRampToValueAtTime(36, now + 0.62);
+boomG.gain.setValueAtTime(0.0001, now + 0.04);
+boomG.gain.linearRampToValueAtTime(0.22, now + 0.08);
+boomG.gain.exponentialRampToValueAtTime(0.0001, now + 0.65);
+boom.connect(boomG); boomG.connect(ctx.destination);
+boom.start(now + 0.04); boom.stop(now + 0.68);
+} else if (t === 'power_stone') {
+// 力量寶石：高能紫色能量砲轟鳴
+const osc1 = ctx.createOscillator();
+const osc2 = ctx.createOscillator();
+const g = ctx.createGain();
+osc1.type = 'sawtooth'; osc2.type = 'square';
+osc1.frequency.setValueAtTime(280, now);
+osc1.frequency.exponentialRampToValueAtTime(65, now + 0.45);
+osc2.frequency.setValueAtTime(140, now);
+osc2.frequency.exponentialRampToValueAtTime(48, now + 0.45);
+g.gain.setValueAtTime(0.0001, now);
+g.gain.linearRampToValueAtTime(0.14, now + 0.04);
+g.gain.exponentialRampToValueAtTime(0.0001, now + 0.48);
+osc1.connect(g); osc2.connect(g); g.connect(ctx.destination);
+osc1.start(now); osc2.start(now);
+osc1.stop(now + 0.5); osc2.stop(now + 0.5);
+} else if (t === 'mind_stone') {
+// 心靈寶石：高頻精神波動抽離感
+[880, 660, 440].forEach((freq, idx) => {
+const osc = ctx.createOscillator();
+const g = ctx.createGain();
+osc.type = 'sine';
+osc.frequency.setValueAtTime(freq, now + idx * 0.07);
+osc.frequency.exponentialRampToValueAtTime(freq * 0.55, now + idx * 0.07 + 0.22);
+g.gain.setValueAtTime(0.0001, now + idx * 0.07);
+g.gain.linearRampToValueAtTime(0.1, now + idx * 0.07 + 0.03);
+g.gain.exponentialRampToValueAtTime(0.0001, now + idx * 0.07 + 0.24);
+osc.connect(g); g.connect(ctx.destination);
+osc.start(now + idx * 0.07); osc.stop(now + idx * 0.07 + 0.26);
+});
+} else if (t === 'time_stone') {
+// 時間寶石：神秘翡翠倒轉琶音
+[1174.66, 987.77, 783.99, 659.25, 523.25].forEach((freq, idx) => {
+const osc = ctx.createOscillator();
+const g = ctx.createGain();
+osc.type = 'triangle';
+osc.frequency.setValueAtTime(freq, now + idx * 0.065);
+g.gain.setValueAtTime(0.0001, now + idx * 0.065);
+g.gain.linearRampToValueAtTime(0.11, now + idx * 0.065 + 0.02);
+g.gain.exponentialRampToValueAtTime(0.0001, now + idx * 0.065 + 0.22);
+osc.connect(g); g.connect(ctx.destination);
+osc.start(now + idx * 0.065); osc.stop(now + idx * 0.065 + 0.24);
+});
+} else if (t === 'boss_power_up') {
+// BOSS 力量寶石覺醒：霸氣升調咆哮和弦
+[146.83, 220, 293.66, 440].forEach((freq, idx) => {
+const osc = ctx.createOscillator();
+const g = ctx.createGain();
+osc.type = idx < 2 ? 'sawtooth' : 'triangle';
+osc.frequency.setValueAtTime(freq * 0.85, now + idx * 0.05);
+osc.frequency.exponentialRampToValueAtTime(freq * 1.25, now + 0.55);
+g.gain.setValueAtTime(0.0001, now + idx * 0.05);
+g.gain.linearRampToValueAtTime(0.09, now + idx * 0.05 + 0.08);
+g.gain.exponentialRampToValueAtTime(0.0001, now + 0.62);
+osc.connect(g); g.connect(ctx.destination);
+osc.start(now + idx * 0.05); osc.stop(now + 0.65);
+});
+} else if (t === 'all') {
+// 全體轟擊：雙重重擊爆裂
+const osc = ctx.createOscillator();
+const g = ctx.createGain();
+osc.type = 'sawtooth';
+osc.frequency.setValueAtTime(210, now);
+osc.frequency.exponentialRampToValueAtTime(42, now + 0.42);
+g.gain.setValueAtTime(0.16, now);
+g.gain.exponentialRampToValueAtTime(0.0001, now + 0.45);
+osc.connect(g); g.connect(ctx.destination);
+osc.start(now); osc.stop(now + 0.48);
+} else {
+// 普通攻擊：利落重擊
+const osc = ctx.createOscillator();
+const g = ctx.createGain();
+osc.type = 'sawtooth';
+osc.frequency.setValueAtTime(320, now);
+osc.frequency.exponentialRampToValueAtTime(75, now + 0.24);
+g.gain.setValueAtTime(0.14, now);
+g.gain.exponentialRampToValueAtTime(0.0001, now + 0.26);
+osc.connect(g); g.connect(ctx.destination);
+osc.start(now); osc.stop(now + 0.28);
+}
+} catch (e) {}
+}
+
+return { playHeal, playShield, playDodge, playRepair, playTargetLock, playSkill, playLevelUp, playBossSkill };
 })();
 
 
@@ -6829,8 +6989,114 @@ projectiles = []; slashes = []; roarArcs = []; fissures = []; webs = []; pillars
 if (ctx && canvas) ctx.clearRect(0, 0, canvas.width, canvas.height);
 }
 
+function spawnBossSkill(type, sx, sy, targets) {
+resize();
+if (!ctx) return;
+const t = String(type || 'single');
+const pts = Array.isArray(targets) && targets.length > 0 ? targets : [{ x: canvas.width * 0.5, y: canvas.height * 0.78 }];
+const S = getVfxScale();
+
+if (t === 'gauntlet' || t === 'snap_forced') {
+// 無限手套／50%強制彈指：耀眼金白閃光 + 六寶石粒子爆裂 + 雙重金紫衝擊波 + 消散金塵
+flashes.push({ alpha: 0.62, color: '#fef08a', life: 1.0 });
+shakeStage(12);
+speedLines.push({ cx: sx, cy: sy, life: 1.0, color: '#fde047' });
+shockwaves.push({ x: sx, y: sy, r: 16, maxR: 185 * S, color: '#fde047', life: 1.0 });
+shockwaves.push({ x: sx, y: sy, r: 8, maxR: 135 * S, color: '#a855f7', life: 0.95 });
+burstParticles(sx, sy, ['#a855f7', '#3b82f6', '#ef4444', '#f97316', '#22c55e', '#eab308', '#ffffff'], 42, 8.5, 'star');
+pts.forEach(pt => {
+pillars.push({ x: pt.x, y: pt.y, w: 34, color: 'rgba(250,204,21,0.75)', core: '#ffffff', life: 1.0 });
+shockwaves.push({ x: pt.x, y: pt.y, r: 8, maxR: 62 * S, color: '#fde047', life: 0.9 });
+burstParticles(pt.x, pt.y, ['#fde047', '#f59e0b', '#a855f7', '#ffffff'], 14, 4.8, 'square', -0.06);
+});
+} else if (t === 'power_stone') {
+// 力量寶石：高能紫紅能量光束 + 裂地電光 + 震盪波
+flashes.push({ alpha: 0.42, color: '#9333ea', life: 1.0 });
+shakeStage(10);
+shockwaves.push({ x: sx, y: sy, r: 12, maxR: 110 * S, color: '#c084fc', life: 0.95 });
+pts.forEach(pt => {
+beams.push({ sx, sy, tx: pt.x, ty: pt.y, color: '#a855f7', core: '#f5d0fe', width: 22, life: 1.0 });
+fissures.push({ sx, sy, tx: pt.x, ty: pt.y, color: '#d946ef', glow: '#ffffff', life: 0.95 });
+shockwaves.push({ x: pt.x, y: pt.y, r: 10, maxR: 78 * S, color: '#d946ef', life: 1.0 });
+burstParticles(pt.x, pt.y, ['#a855f7', '#d946ef', '#f5d0fe', '#ffffff'], 22, 6.8, 'star');
+});
+} else if (t === 'mind_stone') {
+// 心靈寶石：金黃精神光束 + 雙層心靈波紋 + 能量抽離粒子
+flashes.push({ alpha: 0.36, color: '#facc15', life: 1.0 });
+shakeStage(7);
+pts.forEach(pt => {
+beams.push({ sx, sy, tx: pt.x, ty: pt.y, color: '#eab308', core: '#fef9c3', width: 16, life: 1.0 });
+hexShields.push({ x: pt.x, y: pt.y, r: 12, maxR: 54 * S, life: 1.0, color: '#facc15', accent: '#fef08a' });
+shockwaves.push({ x: pt.x, y: pt.y, r: 10, maxR: 72 * S, color: '#facc15', life: 1.0 });
+burstParticles(pt.x, pt.y, ['#facc15', '#fef08a', '#f59e0b', '#ffffff'], 20, 5.5, 'star', -0.05);
+});
+} else if (t === 'time_stone') {
+// 時間寶石：翡翠綠色阿迦莫托魔法陣環 + 倒轉綠色符文光柱
+flashes.push({ alpha: 0.42, color: '#16a34a', life: 1.0 });
+shakeStage(8);
+hexShields.push({ x: sx, y: sy, r: 18, maxR: 92 * S, life: 1.0, color: '#22c55e', accent: '#86efac' });
+shockwaves.push({ x: sx, y: sy, r: 14, maxR: 135 * S, color: '#4ade80', life: 1.0 });
+pts.forEach(pt => {
+beams.push({ sx, sy, tx: pt.x, ty: pt.y, color: '#22c55e', core: '#dcfce7', width: 14, life: 0.95 });
+hexShields.push({ x: pt.x, y: pt.y, r: 10, maxR: 60 * S, life: 1.0, color: '#22c55e', accent: '#bbf7d0' });
+pillars.push({ x: pt.x, y: pt.y, w: 30, color: 'rgba(34,197,94,0.65)', core: '#dcfce7', life: 1.0 });
+burstParticles(pt.x, pt.y, ['#22c55e', '#4ade80', '#86efac', '#ffffff'], 22, 6.0, 'star', -0.04);
+});
+} else if (t === 'boss_power_up') {
+// BOSS 力量寶石覺醒（HP <= 25%）：巨型紫金能量柱 + 雙重咆哮波 + 集中線
+flashes.push({ alpha: 0.48, color: '#7e22ce', life: 1.0 });
+shakeStage(12);
+speedLines.push({ cx: sx, cy: sy, life: 1.0, color: '#d946ef' });
+pillars.push({ x: sx, y: sy + 30, w: 72, color: 'rgba(168,85,247,0.8)', core: '#fef08a', life: 1.0 });
+shockwaves.push({ x: sx, y: sy, r: 16, maxR: 160 * S, color: '#d946ef', life: 1.0 });
+shockwaves.push({ x: sx, y: sy, r: 10, maxR: 110 * S, color: '#facc15', life: 0.95 });
+roarArcs.push({ x: sx, y: sy, r: 18, maxR: 120 * S, ang: Math.PI * 0.5, spread: Math.PI * 1.6, color: '#c084fc', core: '#ffffff', width: 12, life: 1.0 });
+burstParticles(sx, sy, ['#a855f7', '#d946ef', '#fde047', '#ffffff'], 45, 8.5, 'star');
+} else if (t === 'all') {
+// 全體攻擊：赤紅烈焰衝擊波 + 天降爆裂光柱 + 震地裂縫
+flashes.push({ alpha: 0.38, color: '#dc2626', life: 1.0 });
+shakeStage(10);
+speedLines.push({ cx: sx, cy: sy, life: 0.95, color: '#f97316' });
+shockwaves.push({ x: sx, y: sy, r: 14, maxR: 165 * S, color: '#ef4444', life: 1.0 });
+pts.forEach(pt => {
+pillars.push({ x: pt.x, y: pt.y, w: 36, color: 'rgba(239,68,68,0.72)', core: '#fef08a', life: 0.95 });
+fissures.push({ sx, sy, tx: pt.x, ty: pt.y, color: '#f97316', glow: '#fef08a', life: 0.9 });
+shockwaves.push({ x: pt.x, y: pt.y, r: 8, maxR: 68 * S, color: '#f97316', life: 0.95 });
+burstParticles(pt.x, pt.y, ['#ef4444', '#f97316', '#fde047', '#ffffff'], 18, 6.5, 'circle', 0.08);
+});
+} else {
+// 普通攻擊（single）：猩紅能量砲 + 斬擊衝擊
+flashes.push({ alpha: 0.28, color: '#ef4444', life: 0.9 });
+shakeStage(7);
+pts.forEach(pt => {
+beams.push({ sx, sy, tx: pt.x, ty: pt.y, color: '#ef4444', core: '#fef08a', width: 16, life: 0.95 });
+slashes.push({ x: pt.x, y: pt.y, len: 56 * S, ang: -Math.PI * 0.25, color: '#ef4444', core: '#ffffff', width: 12, life: 0.9 });
+shockwaves.push({ x: pt.x, y: pt.y, r: 8, maxR: 64 * S, color: '#ef4444', life: 0.95 });
+burstParticles(pt.x, pt.y, ['#ef4444', '#f97316', '#ffffff'], 20, 6.2);
+});
+}
+
+if (!running) { running = true; animId = requestAnimationFrame(loop); }
+}
+
 return {
-resize, clear, spawnEffect, spawnHeal, spawnShield, spawnShieldTransfer, spawnDodge, spawnRepair, spawnBuffTransfer,
+resize, clear, spawnEffect, spawnHeal, spawnShield, spawnShieldTransfer, spawnDodge, spawnRepair, spawnBuffTransfer, spawnBossSkill,
+playBossSkill(type) {
+resize();
+const stage = document.getElementById(stageId);
+if (!stage) return;
+const sRect = stage.getBoundingClientRect();
+const bossEl = document.getElementById('enemy-unit-0');
+const bRect = bossEl ? bossEl.getBoundingClientRect() : null;
+const sx = (bRect && bRect.width > 0) ? (bRect.left - sRect.left + bRect.width * 0.5) : (sRect.width * 0.5);
+const sy = (bRect && bRect.height > 0) ? (bRect.top - sRect.top + bRect.height * 0.5) : (sRect.height * 0.34);
+const allyEl = document.getElementById('ally-box');
+const aRect = allyEl ? allyEl.getBoundingClientRect() : null;
+const useRaidPos = battle.isRaid || !aRect || aRect.width === 0;
+const tx = useRaidPos ? sRect.width * 0.5 : (aRect.left - sRect.left + aRect.width * 0.5);
+const ty = useRaidPos ? sRect.height * 0.78 : (aRect.top - sRect.top + aRect.height * 0.58);
+spawnBossSkill(type, sx, sy, [{ x: tx, y: ty }]);
+},
 playSelfEffect(type) {
 resize();
 const stage = document.getElementById(stageId);
@@ -7011,6 +7277,7 @@ msg.innerText = '';
 raidHost.pin = res.pin;
 raidHost.status = 'waiting';
 raidHost.seenLogs = new Set();
+raidHost.playedBossAttackIds = new Set();
 raidHost.heroPositions = {};
 raidHost.lastRaid = res.raid;
 raidHost.resultShown = false;
@@ -7033,7 +7300,9 @@ raidHost.timer = setInterval(pollHostRaid, 2200);
 
 
 async function pollHostRaid() {
-if (!raidHost.pin || raidHost.levelChanging) return;
+if (!raidHost.pin || raidHost.levelChanging || raidHost.polling) return;
+raidHost.polling = true;
+try {
 const res = await sendToGAS({ action: 'getRaidState', pin: raidHost.pin, isHost: true });
 if (!res.success || !res.raid || raidHost.levelChanging) return;
 raidHost.lastRaid = res.raid;
@@ -7044,6 +7313,9 @@ if ((res.raid.status === 'victory' || res.raid.status === 'ended') && !raidHost.
 raidHost.resultShown = true;
 clearInterval(raidHost.timer);
 showHostRaidResult(res.raid);
+}
+} finally {
+raidHost.polling = false;
 }
 }
 
@@ -7212,7 +7484,20 @@ return `<div>⚔️ <b style="color:#fde047;">${lg.playerName}</b> 施放【${lg
 }
 
 
-// 討伐戰 LV 2 BOSS 預告橫幅
+// 房主大螢幕：當 BOSS 技能到達觸發時間時播放對應 Canvas 特效與音效
+if (raid.status === 'active' && raid.bossStats && Array.isArray(raid.bossStats.bossAttacks)) {
+if (!raidHost.playedBossAttackIds) raidHost.playedBossAttackIds = new Set();
+const nowFireTs = Date.now();
+raid.bossStats.bossAttacks.forEach(a => {
+if (!a || !a.id || raidHost.playedBossAttackIds.has(a.id)) return;
+if (a.type === 'boss_power_up' || nowFireTs >= a.hitAt) {
+raidHost.playedBossAttackIds.add(a.id);
+playHostBossSkillAnimation(a);
+}
+});
+}
+
+// 討伐戰 BOSS 預告橫幅
 const hostTeleEl = document.getElementById('host-telegraph-banner');
 if (hostTeleEl) {
 const nowTs = Date.now();
@@ -7247,6 +7532,36 @@ mvpEl.innerHTML = top3.map((p, i) => `<span>${medals[i]} ${p.name} <b style="col
 }
 }
 
+
+function playHostBossSkillAnimation(atkObj) {
+const stage = document.getElementById('host-battle-stage');
+const bossEl = document.getElementById('host-boss-avatar');
+if (!stage || !bossEl) return;
+const sRect = stage.getBoundingClientRect();
+const bRect = bossEl.getBoundingClientRect();
+const sx = bRect.left - sRect.left + bRect.width * 0.5;
+const sy = bRect.top - sRect.top + bRect.height * 0.5;
+
+const targets = [];
+const rows = Array.isArray(atkObj.targetRows) ? atkObj.targetRows : [];
+rows.forEach(rIdx => {
+const hEl = document.getElementById(`host-hero-row-${rIdx}`);
+if (hEl) {
+const hr = hEl.getBoundingClientRect();
+targets.push({ x: hr.left - sRect.left + hr.width * 0.5, y: hr.top - sRect.top + hr.height * 0.5 });
+hEl.classList.add('shake-anim');
+setTimeout(() => hEl.classList.remove('shake-anim'), 480);
+}
+});
+if (targets.length === 0) {
+targets.push({ x: sRect.width * 0.3, y: sRect.height * 0.65 });
+}
+
+SoundFX.playBossSkill(atkObj.type);
+HostVFX.spawnBossSkill(atkObj.type, sx, sy, targets);
+bossEl.classList.add('shake-anim');
+setTimeout(() => bossEl.classList.remove('shake-anim'), 500);
+}
 
 function playHostActionAnimation(log) {
 const stage = document.getElementById('host-battle-stage');
@@ -7581,6 +7896,7 @@ battle.buffs = { shieldHp: 0, shieldTurns: 0, shieldPct: 0, atkUpTurns: 0, atkUp
 raidClient.pin = raid.pin;
 raidClient.status = raid.status;
 raidClient.lastRaid = raid;
+raidClient.resultShown = false;
 raidClient.appliedBuffIds = new Set();
 
 
@@ -7758,7 +8074,8 @@ setBattleLog(jpBonus > 0 ? `🏹 獲得【${b.from || '鷹眼'}】精準援護�
 
 syncRaidTelegraphUI();
 
-if (raid.status === 'victory' || raid.status === 'ended') {
+if ((raid.status === 'victory' || raid.status === 'ended') && !raidClient.resultShown) {
+raidClient.resultShown = true;
 clearInterval(raidClient.timer);
 raidClient.timer = null;
 const isWin = raid.status === 'victory' || raid.bossHp <= 0;
@@ -7879,17 +8196,27 @@ syncRaidTelegraphUI();
 async function executeRaidBossTelegraphStrike(atkObj) {
 if (!battle.isRaid || battle.isResting || battle.allyHp <= 0) return;
 let waitGuard = 0;
-while (battle.busy && waitGuard < 25) {
+while (battle.busy && waitGuard < 35) {
 await sleep(150);
 waitGuard++;
 }
-if (!battle.isRaid || battle.isResting || battle.allyHp <= 0) return;
+if (!battle.isRaid || battle.isResting || battle.allyHp <= 0 || battle.busy) return;
 const teleOv = document.getElementById('raid-telegraph-overlay');
 if (teleOv) teleOv.classList.remove('show');
+
+// 播放對應 BOSS 技能 Canvas 特效及音效
+SoundFX.playBossSkill(atkObj.type);
+VFXEngine.playBossSkill(atkObj.type);
+const bossUnitEl = document.getElementById('enemy-unit-0');
+if (bossUnitEl) {
+bossUnitEl.classList.add('shake-anim');
+setTimeout(() => bossUnitEl.classList.remove('shake-anim'), 450);
+}
 
 if (atkObj.type === 'gauntlet') {
 showComicSFX('SNAP!');
 showPassiveTag('🧤 無限手套彈指！直接進入休整狀態！');
+await sleep(380);
 enterRaidRestingState();
 return;
 }
@@ -7930,11 +8257,11 @@ return;
 if (atkObj.type === 'snap_forced') {
 showComicSFX('SNAP!');
 showPassiveTag('🧤 50% 強制彈指！立即進入休整狀態！');
+await sleep(380);
 enterRaidRestingState();
 return;
 }
 if (atkObj.type === 'boss_power_up') {
-SoundFX.playLevelUp();
 showComicSFX('POWER +50!');
 showPassiveTag('🟣 力量寶石覺醒：BOSS 全能力永久 +50！');
 setBattleLog('🟣 薩諾斯血量跌破 25%，發動力量寶石使自身所有能力值永久 +50！');
@@ -7943,15 +8270,21 @@ return;
 
 const label = atkObj.type === 'all' ? 'BOSS 全體攻擊' : 'BOSS 普通攻擊';
 showPassiveTag(`💥 ${label} 命中！`);
+await sleep(260);
 await executeEnemyTurn(false, true);
 }
 
 async function pollClientRaid() {
-if (!battle.isRaid || !raidClient.pin) return;
+if (!battle.isRaid || !raidClient.pin || raidClient.polling) return;
+raidClient.polling = true;
+try {
 const res = await sendToGAS({ action: 'getRaidState', pin: raidClient.pin });
 if (res && res.success && res.raid) {
 if (res.serverTime) raidClient.clockOffset = Number(res.serverTime) - Date.now();
 applyRaidStateToClient(res.raid);
+}
+} finally {
+raidClient.polling = false;
 }
 }
 
@@ -8994,20 +9327,20 @@ boss: boss
 
 // 模式 2：代數文字題題庫（每題分成 3 句提示，之後可隨時直接在此陣列追加更多題目）
 const LOKI_WORD_PROBLEMS = [
-{ variable: 'h', clues: ['雪櫃裏有橙汁 32 盒，', '另外還有蘋果汁 h 盒，', '這兩種果汁共有多少盒？'], answers: ['(32+h)', '(h+32)'] },
-{ variable: 'y', clues: ['運動場原有觀眾 750 人，', '現有 y 人離開了，', '運動場還有觀眾多少人？'], answers: ['(750-y)'] },
-{ variable: 'D', clues: ['在跳遠比賽中，選手甲的成績是 D 米，', '選手乙的成績比選手甲的少 0.6 米，', '選手乙的成績是多少米？'], answers: ['(D-0.6)'] },
-{ variable: 'f', clues: ['在 200 米跑步比賽中，冠軍的成績是 f 秒，', '亞軍的成績是 35 秒，', '冠軍和亞軍的成績相差多少秒？'], answers: ['(35-f)'] },
-{ variable: 'R', clues: ['學校有男童軍 R 個，', '男童軍比女童軍多 32 個，', '女童軍有多少個？'], answers: ['(R-32)'] },
-{ variable: 'F', clues: ['一張電影門票售 85 元，', '林小姐只有 F 元，不足夠買門票一張，', '她尚欠多少元才足夠買門票一張？'], answers: ['(85-F)'] },
-{ variable: 'a', clues: ['一個菠蘿重 a 克，', '一個木瓜重 1 公斤，', '這兩個水果共重多少克？'], answers: ['(a+1000)', '(1000+a)'] },
-{ variable: 'm', clues: ['每件上衣售 m 元，', '爸爸購買上衣 3 件，', '爸爸共需付多少元？'], answers: ['3m'] },
-{ variable: 'Y', clues: ['媽媽購買毛衣 Y 件，', '購買外套的數量是毛衣的 4 倍，', '媽媽購買外套多少件？'], answers: ['4Y'] },
-{ variable: 'F', clues: ['店內有絲帶 2500 厘米，店員用了全部絲帶包裝禮盒，', '包裝一個禮盒需用絲帶 F 厘米，', '店員包裝了禮盒多少個？（以分數表示）'], answers: ['2500/F'] },
-{ variable: 'h', clues: ['服裝店內有皮鞋 h 雙，', '運動鞋的數量是皮鞋的一半，', '服裝店內有運動鞋多少雙？（以分數表示）'], answers: ['h/2'] },
-{ variable: 'E', clues: ['服裝店內有項鏈 E 條，', '項鏈的數量是手鏈的 3 倍，', '服裝店內有手鏈多少條？（以分數表示）'], answers: ['E/3'] },
-{ variable: 'a', clues: ['芷柔和 3 個同學合資購買一筒羽毛球，', '每人付 a 元，', '這筒羽毛球售多少元？'], answers: ['4a'] },
-{ variable: 'N', clues: ['店員把 N 塊曲奇每一打包裝成一袋，', '沒有曲奇餘下，', '店員把曲奇包裝成多少袋？（以分數表示）'], answers: ['N/12'] },
+{ variable: 'p', clues: ['便利店雪櫃內有檸檬茶 28 枝，', '另外還有烏龍茶 p 枝，', '這兩種飲品共有多少枝？'], answers: ['(28+p)', '(p+28)'] },
+{ variable: 'w', clues: ['音樂廳原有觀眾 620 人，', '中場休息時有 w 人提早離場，', '音樂廳內還有觀眾多少人？'], answers: ['(620-w)'] },
+{ variable: 'L', clues: ['在擲豆袋比賽中，子謙擲出的距離是 L 米，', '家俊擲出的距離比子謙少 0.8 米，', '家俊擲出的距離是多少米？'], answers: ['(L-0.8)'] },
+{ variable: 't', clues: ['在 100 米游泳比賽中，冠軍的成績是 t 秒，', '季軍的成績是 42 秒，', '冠軍和季軍的成績相差多少秒？'], answers: ['(42-t)'] },
+{ variable: 'B', clues: ['學校合唱團有高年級組員 B 人，', '高年級組員比低年級組員多 19 人，', '低年級組員有多少人？'], answers: ['(B-19)'] },
+{ variable: 'M', clues: ['一張主題樂園兒童門票售 120 元，', '陳先生的錢包只有 M 元，不足夠買門票一張，', '他尚欠多少元才足夠買這張門票？'], answers: ['(120-M)'] },
+{ variable: 'k', clues: ['一個哈密瓜重 k 克，', '一個西瓜重 2 公斤，', '這兩個水果共重多少克？'], answers: ['(k+2000)', '(2000+k)'] },
+{ variable: 'd', clues: ['每本筆記簿售 d 元，', '浩然買了 5 本筆記簿，', '浩然共需付多少元？'], answers: ['5d'] },
+{ variable: 'T', clues: ['佩琪收集了動物卡 T 張，', '閃卡的數量是動物卡的 6 倍，', '佩琪收集了閃卡多少張？'], answers: ['6T'] },
+{ variable: 'W', clues: ['手工藝室有彩繩 1800 厘米，同學用了全部彩繩編織手繩，', '編織一條手繩需用彩繩 W 厘米，', '同學共編織了手繩多少條？（以分數表示）'], answers: ['1800/W'] },
+{ variable: 's', clues: ['文具店有原子筆 s 枝，', '熒光筆的數量是原子筆的一半，', '文具店有熒光筆多少枝？（以分數表示）'], answers: ['s/2'] },
+{ variable: 'P', clues: ['玩具店內有模型車 P 架，', '模型車的數量是模型船的 4 倍，', '玩具店內有模型船多少架？（以分數表示）'], answers: ['P/4'] },
+{ variable: 'c', clues: ['凱晴和 4 位朋友合資買一盒桌遊，', '每人平均付 c 元，', '這盒桌遊售多少元？'], answers: ['5c'] },
+{ variable: 'Q', clues: ['餅店師傅把 Q 個杯子蛋糕每一打裝成一盒，', '剛好沒有餘下，', '師傅把杯子蛋糕裝成了多少盒？（以分數表示）'], answers: ['Q/12'] },
 
 { variable: 'a', clues: ['貨架上原有薯片 a 包，', '店員多放 4 包後，', '貨架上現有薯片多少包？'], answers: ['(a+4)', '(4+a)'] },
 { variable: 'n', clues: ['班房裡原有故事書 n 本，', '同學借走了 7 本，', '班房裡現餘故事書多少本？'], answers: ['(n-7)'] },
@@ -9275,8 +9608,17 @@ answer: String(ans)
 };
 }
 
+let lokiWordDeck = [];
 function generateLokiMode2Puzzle(seedIdx) {
-const item = LOKI_WORD_PROBLEMS[seedIdx % LOKI_WORD_PROBLEMS.length];
+if (lokiWordDeck.length === 0) {
+lokiWordDeck = LOKI_WORD_PROBLEMS.map((_, i) => i);
+for (let i = lokiWordDeck.length - 1; i > 0; i--) {
+const j = Math.floor(Math.random() * (i + 1));
+const tmp = lokiWordDeck[i]; lokiWordDeck[i] = lokiWordDeck[j]; lokiWordDeck[j] = tmp;
+}
+}
+const pickIdx = lokiWordDeck.pop();
+const item = LOKI_WORD_PROBLEMS[pickIdx];
 return {
 mode: 2, variable: item.variable,
 clues: item.clues.map(s => `「${s}」`),
